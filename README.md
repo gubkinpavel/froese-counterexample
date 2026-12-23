@@ -39,3 +39,8 @@ lake exe cache get
 scripts/check-project.sh
 scripts/verify-comparator.sh   # needs at least one proved statement
 ```
+
+## Author and licence
+
+Pavel Gubkin. The repository, including the manuscript `froese.tex` and `froese.pdf`, is licensed
+under Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).

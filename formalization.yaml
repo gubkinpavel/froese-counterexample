@@ -25,7 +25,10 @@ sources:
     note: >-
       Manuscript bundled with the repository. According to its AI disclosure, the
       counterexample was found by GPT-6 Astra, the author revised the proof with assistance
-      from AI models, and GPT-6.3 Astra drafted the current version.
+      from AI models, and GPT-6.3 Astra drafted the current version. The author licenses the
+      TeX source and the PDF under Apache-2.0 (see NOTICE).
+    license: "Apache-2.0"
+    author_endorsement: "participated"
   - title: "Asymptotic distribution of resonances in one dimension"
     authors: ["Richard Froese"]
     type: "article"
