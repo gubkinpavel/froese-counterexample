@@ -47,7 +47,8 @@ theorem zvar_re_ge {ε r : ℝ} (hε : 0 < ε) (hε' : ε < Real.pi / 4) {k : �
   obtain ⟨t, θ, ht, -, h1, h2, rfl⟩ := hk
   unfold thetaMinus at h1
   unfold thetaPlus at h2
-  rw [zvar_re, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, norm_real, Real.norm_of_nonneg ht.le]
+  rw [zvar_re, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, norm_real,
+    Real.norm_of_nonneg ht.le]
   have h3 : Real.cos (2 * ε) ≤ Real.cos (2 * θ + Real.pi) := by
     rw [← Real.cos_abs (2 * θ + Real.pi)]
     exact Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg _) (by linarith)

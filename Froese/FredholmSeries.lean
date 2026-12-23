@@ -98,7 +98,8 @@ theorem integral_cutTerm_succ (l : ℂ) (n : ℕ) (t : ℝ) :
     ∫ x, cutTerm l (n + 1) t x =
       (n + 1) * ∫ y in Ioi t, (1 - cexp (2 * l * (y - t : ℝ))) *
         ((pot y : ℂ) * ∫ x, cutTerm l n y x) := by
-  rw [integral_eq_min_first (integrable_cutTerm l (n + 1) t), ← integral_indicator measurableSet_Ioi]
+  rw [integral_eq_min_first (integrable_cutTerm l (n + 1) t),
+    ← integral_indicator measurableSet_Ioi]
   · congr 2; ext y
     by_cases hy : t < y
     · rw [indicator_of_mem (show y ∈ Ioi t from hy), ← integral_const_mul, ← integral_const_mul]

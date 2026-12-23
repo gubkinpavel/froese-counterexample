@@ -134,7 +134,8 @@ theorem exists_exp_bound {u : ℝ → ℂ} (hu : Continuous u) {b : ℝ} (hb : 0
   obtain ⟨C2, h2⟩ := h2.bound
   obtain ⟨R1, h1⟩ := eventually_atTop.1 h1
   obtain ⟨R2, h2⟩ := eventually_atBot.1 h2
-  obtain ⟨C3, h3⟩ := (isCompact_Icc (a := R2) (b := R1)).exists_bound_of_continuousOn hu.continuousOn
+  obtain ⟨C3, h3⟩ :=
+    (isCompact_Icc (a := R2) (b := R1)).exists_bound_of_continuousOn hu.continuousOn
   refine ⟨|C1| + |C2| + |C3|, fun x => ?_⟩
   have he : 1 ≤ Real.exp (b * |x|) := Real.one_le_exp (by positivity)
   have a1 := abs_nonneg C1

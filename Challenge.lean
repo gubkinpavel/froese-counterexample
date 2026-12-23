@@ -57,7 +57,8 @@ def sector (r α β : ℝ) : Set ℂ :=
   {z | ∃ t θ : ℝ, 0 < t ∧ t < r ∧ α < θ ∧ θ < β ∧ z = t * cexp (θ * I)}
 
 /-- The number of zeros of `F` in `S`, counted with multiplicity. The order is that of an
-analytic function, and it is zero at the points where `F` does not vanish. -/
+analytic function. It is zero at the points where `F` does not vanish and, by the convention of
+Mathlib, where `F` is not analytic; `Φ_V` is entire and `D` is analytic for `k ≠ 0`. -/
 def zeroCount (F : ℂ → ℂ) (S : Set ℂ) : ℕ∞ := ∑' z : S, analyticOrderAt F z
 
 /-- `M_F(r)`, the maximum of `|F|` on the circle `|z| = r`. -/

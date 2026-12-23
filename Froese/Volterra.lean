@@ -175,7 +175,8 @@ theorem volt_unique {l : ℂ} {f : ℝ → ℂ} {C a : ℝ} (hf : ∀ y, ‖f y�
 
 theorem hasDerivAt_integral_Ioi {g : ℝ → ℂ} (hg : Continuous g) (hi : Integrable g) (x : ℝ) :
     HasDerivAt (fun x => ∫ y in Ioi x, g y) (-g x) x := by
-  have h : (fun x => ∫ y in Ioi x, g y) = fun x => (∫ y in Ioi 0, g y) - ∫ y in (0 : ℝ)..x, g y := by
+  have h : (fun x => ∫ y in Ioi x, g y) = fun x =>
+      (∫ y in Ioi 0, g y) - ∫ y in (0 : ℝ)..x, g y := by
     ext x
     rw [← intervalIntegral.integral_interval_add_Ioi (a := 0) hi.integrableOn hi.integrableOn
       (b := x)]

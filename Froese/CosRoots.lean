@@ -148,7 +148,8 @@ theorem cosG_roots : ∃ (N : ℤ) (X : ℝ) (root : ℤ → Bool → ℂ), 1 �
       have hd : HasDerivAt (fun w => cosG (cosZ n + w)) (2 * (locH (W (n, s)) / cosQ n) *
           (deriv locH (W (n, s)) / cosQ n)) (W (n, s)) := by
         rw [show (fun w => cosG (cosZ n + w)) = _ from funext (cosG_shift' n)]
-        have := (((hasStrictDerivAt_locH (W (n, s))).hasDerivAt.differentiableAt.hasDerivAt.div_const
+        have := (((hasStrictDerivAt_locH
+          (W (n, s))).hasDerivAt.differentiableAt.hasDerivAt.div_const
           (cosQ n : ℂ)).pow 2).const_add 1
         exact this.congr_deriv (by push_cast; ring)
       have h3 : deriv cosG (cosZ n + W (n, s)) = 2 * (locH (W (n, s)) / cosQ n) *

@@ -290,7 +290,8 @@ theorem ampB_eq {l : ℂ} (hl : 0 ≤ l.re) (h1 : 1 ≤ ‖l‖) :
   have i12 : Integrable fun x : ℝ => detM l * (cexp (2 * l * x) * ((pot x : ℂ) * 1)) -
       detM l / (2 * l) * (cexp (2 * l * x) * ((pot x : ℂ) * scatT l (fun _ => 1) x)) :=
     (i1.const_mul _).sub (i2.const_mul _)
-  rw [this, integral_add i12 (i3.const_mul _), integral_sub (i1.const_mul _) (i2.const_mul _), integral_const_mul, integral_const_mul,
+  rw [this, integral_add i12 (i3.const_mul _), integral_sub (i1.const_mul _) (i2.const_mul _),
+    integral_const_mul, integral_const_mul,
     integral_const_mul, bornS, bornR]
   simp only [mul_one]
   ring

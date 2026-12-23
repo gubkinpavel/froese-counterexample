@@ -70,7 +70,8 @@ theorem differentiableOn_fredholmD : DifferentiableOn ℂ (fredholmD pot) {0}ᶜ
     constructor <;> linarith
   have hne : ∀ k ∈ Metric.ball k₀ (‖k₀‖ / 2), k ≠ 0 := fun k hk' =>
     norm_pos_iff.1 (lt_of_lt_of_le (by linarith) (hsub k hk').1)
-  have key : DifferentiableOn ℂ (fun k => ∑' n, fredTerm k (n + 1)) (Metric.ball k₀ (‖k₀‖ / 2)) := by
+  have key : DifferentiableOn ℂ (fun k => ∑' n, fredTerm k (n + 1))
+      (Metric.ball k₀ (‖k₀‖ / 2)) := by
     refine differentiableOn_tsum_of_summable_norm
       ((summable_half (jostK b) (potI b)).mul_left (‖k₀‖⁻¹))
       (fun n => (differentiableOn_fredTerm (n + 1)).mono hne) Metric.isOpen_ball fun n k hk' => ?_

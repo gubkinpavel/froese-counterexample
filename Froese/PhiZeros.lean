@@ -53,7 +53,8 @@ theorem analyticOrderAt_Phi {k : ℂ} (hk : k ≠ 0) :
 
 /-- `z = -k²/5` in polar coordinates. -/
 theorem zvar_polar (t θ : ℝ) :
-    -((t : ℂ) * cexp (θ * I)) ^ 2 / 5 = ((t ^ 2 / 5 : ℝ) : ℂ) * cexp ((2 * θ + Real.pi : ℝ) * I) := by
+    -((t : ℂ) * cexp (θ * I)) ^ 2 / 5 =
+      ((t ^ 2 / 5 : ℝ) : ℂ) * cexp ((2 * θ + Real.pi : ℝ) * I) := by
   have : cexp ((2 * θ + Real.pi : ℝ) * I) = -cexp (θ * I) ^ 2 := by
     rw [← Complex.exp_natCast_mul]
     push_cast

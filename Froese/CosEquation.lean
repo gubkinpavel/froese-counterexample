@@ -113,7 +113,8 @@ theorem locH_local : ∃ ρ δ : ℝ, 0 < ρ ∧ ρ ≤ 1 / 10 ∧ 0 < δ ∧
     (hF.toOpenPartialHomeomorph locH).open_source.mem_nhds
       hF.mem_toOpenPartialHomeomorph_source
   have hder : ∀ᶠ w in 𝓝 (0 : ℂ), deriv locH w ≠ 0 := by
-    have : deriv locH = fun w => cexp w * Complex.sin (2 * w) + cexp w * (Complex.cos (2 * w) * 2) :=
+    have : deriv locH = fun w =>
+        cexp w * Complex.sin (2 * w) + cexp w * (Complex.cos (2 * w) * 2) :=
       funext fun w => (hasStrictDerivAt_locH w).hasDerivAt.deriv
     rw [this]
     exact (by fun_prop : ContinuousAt (fun w : ℂ => cexp w * Complex.sin (2 * w) +

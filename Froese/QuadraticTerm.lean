@@ -114,7 +114,8 @@ theorem hasIntegral_gaussJ {p q : ℂ} (h : 0 < (p + q).re) (l : ℂ) (s : ℝ) 
     rw [← Complex.exp_add, ← Complex.exp_add]; ring_nf
   rw [e]
   refine ⟨integrable_cexp_quadratic' hb _ _, ?_⟩
-  rw [integral_cexp_quadratic hb, neg_neg, gaussJ, mul_assoc ((Real.pi / (p + q) : ℂ) ^ (1 / 2 : ℂ)), ← Complex.exp_add]
+  rw [integral_cexp_quadratic hb, neg_neg, gaussJ, mul_assoc ((Real.pi / (p + q) : ℂ) ^ (1 / 2 : ℂ)),
+    ← Complex.exp_add]
   congr 2
   field_simp
   ring

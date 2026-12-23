@@ -146,6 +146,24 @@ theorem norm_bornR_le' {l : ℂ} (hl : 0 ≤ l.re) (h1 : 1 ≤ ‖l‖) :
     _ = _ := by
         rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf
 
+theorem inv_cube_le {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (h : 3 / 4 * r ≤ s) :
+    1 / s ^ 3 ≤ 3 / r ^ 3 := by
+  have h1 : (3 / 4 * r) ^ 3 ≤ s ^ 3 := pow_le_pow_left₀ (by positivity) h 3
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  have : 0 ≤ r ^ 3 := by positivity
+  nlinarith
+
+/-- The difference between `B̃(k)` and its main term. -/
+theorem ampB_sub_main {l : ℂ} (hl : 0 ≤ l.re) (hr : 1 ≤ ‖l‖) :
+    ampB l - -(rootHalfPi * cexp (l ^ 2 / 2) / (10 * l ^ 2)) = detM l * bornF l -
+      detM l / (2 * l) * (bornS l - rootHalfPi * cexp (l ^ 2 / 2) / (5 * l)) +
+      (detM l - 1) * -(rootHalfPi * cexp (l ^ 2 / 2) / (10 * l ^ 2)) +
+      bornR l / (4 * l ^ 2) := by
+  have h0 : l ≠ 0 := norm_pos_iff.1 (by linarith)
+  rw [ampB_eq hl hr, bornF]
+  field_simp
+  ring
+
 /-- The asymptotics of `B̃(k)`: the quadratic term dominates. -/
 theorem ampB_asymptotics {t : ℝ} (ht : 0 < t) (ht' : t < 1 / 3) :
     ∃ C R : ℝ, 0 ≤ C ∧ 1 ≤ R ∧ ∀ l : ℂ, 0 < l.re → |l.im| ≤ t * l.re → R ≤ ‖l‖ →
@@ -183,11 +201,7 @@ theorem ampB_asymptotics {t : ℝ} (ht : 0 < t) (ht' : t < 1 / 3) :
   set r := ‖l‖ with hrdef
   set d := Real.exp (-(q * l.re ^ 2))
   have hd3 : d ≤ P / r ^ 3 := hd.trans (by gcongr; norm_num)
-  have hs3 : 1 / l.re ^ 3 ≤ 3 / r ^ 3 := by
-    have : (3 / 4 * r) ^ 3 ≤ l.re ^ 3 := pow_le_pow_left₀ (by positivity) hsec 3
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    have : 0 ≤ r ^ 3 := by positivity
-    nlinarith
+  have hs3 : 1 / l.re ^ 3 ≤ 3 / r ^ 3 := inv_cube_le hr0 hl hsec
   set M := -(rootHalfPi * E / (10 * l ^ 2)) with hM
   have hMn : ‖M‖ = c * ‖E‖ / (10 * r ^ 2) := by
     rw [hM, norm_neg, norm_div, norm_mul, norm_mul, norm_pow, norm_ofNat]
@@ -222,12 +236,8 @@ theorem ampB_asymptotics {t : ℝ} (ht : 0 < t) (ht' : t < 1 / 3) :
           · exact hRR.trans (by gcongr; exact g3.trans (by gcongr))
           · nlinarith
       _ = _ := by ring
-  have hdiff : ampB l - M = detM l * bornF l -
-      detM l / (2 * l) * (bornS l - rootHalfPi * E / (5 * l)) + (detM l - 1) * M +
-      bornR l / (4 * l ^ 2) := by
-    rw [ampB_eq hl.le hr, hM, bornF]
-    field_simp
-    ring
+  have hdiff := ampB_sub_main hl.le hr
+  rw [← hE, ← hM] at hdiff
   have hfin : ‖ampB l - M‖ ≤ C1 * (‖E‖ / r ^ 3) := by
     rw [hdiff]
     refine (norm_add_le _ _).trans ((add_le_add ((norm_add_le _ _).trans (add_le_add
@@ -289,7 +299,8 @@ theorem fredholmD_asymptotics_aux {t : ℝ} (ht : 0 < t) (ht' : t < 1 / 3) :
     have hE : 1 / ‖cexp (-k ^ 2)‖ ≤ P / ‖k‖ ^ 7 := by
       rw [← hE2, norm_pow]
       refine le_trans ?_ hd
-      rw [div_le_iff₀ (by have := norm_pos_iff.2 (Complex.exp_ne_zero ((I * k) ^ 2 / 2)); positivity)]
+      have hpos := norm_pos_iff.2 (Complex.exp_ne_zero ((I * k) ^ 2 / 2))
+      rw [div_le_iff₀ (by positivity)]
       linarith
     have : ‖1 / Q‖ = 800 / Real.pi * ‖k‖ ^ 6 * (1 / ‖cexp (-k ^ 2)‖) := by
       rw [hQ, norm_div, norm_mul, norm_div, norm_mul, norm_pow, norm_one, norm_real,

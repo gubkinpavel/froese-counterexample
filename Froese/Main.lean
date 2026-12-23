@@ -27,7 +27,8 @@ theorem froese_prediction_fails' (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arc
   refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hlim
   filter_upwards [eventually_gt_atTop 0] with r hr
   obtain ⟨n, hn, hn'⟩ := hC r hr
-  have h1 : ((zeroCount (fredholmD pot) (sector r (thetaMinus ε) (thetaPlus ε))).toNat : ℝ) ≤ N := by
+  have h1 : ((zeroCount (fredholmD pot) (sector r (thetaMinus ε) (thetaPlus ε))).toNat : ℝ) ≤
+      N := by
     exact_mod_cast ENat.toNat_le_of_le_natCast (hN r)
   set d := (zeroCount (fredholmD pot) (sector r (thetaMinus ε) (thetaPlus ε))).toNat
   rw [hn, ENat.toNat_natCast]
