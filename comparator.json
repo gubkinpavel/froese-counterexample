@@ -2,11 +2,13 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "Froese.phi_continuityAngles",
     "Froese.phi_zeroCount",
     "Froese.fredholmD_wellDefined",
     "Froese.fredholmD_eq_zero_iff_outgoing",
     "Froese.fredholmD_asymptotics",
-    "Froese.resonance_zeroCount_bounded"
+    "Froese.resonance_zeroCount_bounded",
+    "Froese.froese_prediction_fails"
   ],
   "definition_names": [],
   "permitted_axioms": [

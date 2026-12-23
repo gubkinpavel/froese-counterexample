@@ -5,6 +5,8 @@ public import Froese.DetAnalytic
 public import Froese.Resonances
 public import Froese.Outgoing
 public import Froese.PhiCount
+public import Froese.PhiContinuity
+public import Froese.Main
 
 /-!
 # Solution
@@ -29,6 +31,12 @@ namespace Froese
 /-! ### Theorem 1.1 -/
 
 
+/-- **Theorem 1.1**, second part: the angles `θ₋` and `θ₊` are continuity points of the angular
+distribution of the zeros of `Φ_V`. -/
+theorem phi_continuityAngles (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arctan (1 / 3)) :
+    IsContinuityAngle (Phi pot) 2 (thetaMinus ε) ∧
+      IsContinuityAngle (Phi pot) 2 (thetaPlus ε) := by
+  exact phi_continuityAngles' ε hε hε'
 
 /-- **Theorem 1.1**, formula (1.5): `Φ_V` is entire and the number of its zeros in the sector is
 `4r²/(5π) + O(1)`. -/
@@ -74,6 +82,15 @@ theorem resonance_zeroCount_bounded (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.
 
 /-! ### Failure of the prediction -/
 
+/-- The prediction (1.3) of Froese's conjecture, `n - n_Φ = o(r²)`, fails for `V`:
+`(n_Φ(r,θ₋,θ₊) - n(r,θ₋,θ₊)) / r² → 4/(5π)`. Both counts are finite by `phi_zeroCount` and
+`resonance_zeroCount_bounded`, so `ENat.toNat` loses nothing. -/
+theorem froese_prediction_fails (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arctan (1 / 3)) :
+    Tendsto (fun r : ℝ =>
+      (((zeroCount (Phi pot) (sector r (thetaMinus ε) (thetaPlus ε))).toNat : ℝ) -
+        ((zeroCount (fredholmD pot) (sector r (thetaMinus ε) (thetaPlus ε))).toNat : ℝ)) / r ^ 2)
+      atTop (𝓝 (4 / (5 * Real.pi))) := by
+  exact froese_prediction_fails' ε hε hε'
 
 
 end Froese
