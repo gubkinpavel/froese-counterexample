@@ -8,6 +8,8 @@ public import Froese.PhiCount
 public import Froese.PhiContinuity
 public import Froese.Main
 public import Froese.ContinuityAngle
+public import Froese.Growth
+public import Froese.Conjecture
 
 /-!
 # Solution
@@ -37,6 +39,12 @@ theorem isContinuityAngle_iff (F : ℂ → ℂ) (ρ : ℝ) (μ : Measure Circle)
 
 /-! ### Theorem 1.1 -/
 
+/-- **Theorem 1.1**, first part: `V̂` has order two, normal type `1/(4√5)` and completely regular
+growth. -/
+theorem fourier_growth :
+    HasOrder (fourierC pot) 2 ∧ HasType (fourierC pot) 2 (1 / (4 * √5)) ∧
+      CompletelyRegularGrowth (fourierC pot) 2 := by
+  exact fourier_growth'
 
 /-- **Theorem 1.1**, second part: the angles `θ₋` and `θ₊` are continuity points of the angular
 distribution of the zeros of `Φ_V`. -/
@@ -99,5 +107,8 @@ theorem froese_prediction_fails (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arct
       atTop (𝓝 (4 / (5 * Real.pi))) := by
   exact froese_prediction_fails' ε hε hε'
 
+/-- Froese's conjecture is false. The potential `V(x) = e^{-x²} cos(2x²)` is a counterexample. -/
+theorem not_froeseConjecture : ¬ FroeseConjecture := by
+  exact not_froeseConjecture_of fourier_growth phi_continuityAngles froese_prediction_fails
 
 end Froese

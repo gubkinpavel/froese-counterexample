@@ -3,13 +3,15 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Froese.isContinuityAngle_iff",
+    "Froese.fourier_growth",
     "Froese.phi_continuityAngles",
     "Froese.phi_zeroCount",
     "Froese.fredholmD_wellDefined",
     "Froese.fredholmD_eq_zero_iff_outgoing",
     "Froese.fredholmD_asymptotics",
     "Froese.resonance_zeroCount_bounded",
-    "Froese.froese_prediction_fails"
+    "Froese.froese_prediction_fails",
+    "Froese.not_froeseConjecture"
   ],
   "definition_names": [],
   "permitted_axioms": [
