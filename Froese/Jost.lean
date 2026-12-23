@@ -137,7 +137,7 @@ theorem jost_eq {l : ℂ} (hl : l ≠ 0) (x : ℝ) : jost l x = 1 + volt l (jost
   rw [jost, (summable_voltIt l x).tsum_eq_zero_add, (volt_jost hl x).tsum_eq]
   rfl
 
-theorem volt_sub {l : ℂ} (hl : l ≠ 0) {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g)
+theorem volt_sub (l : ℂ) {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g)
     {A a B b : ℝ} (h : ∀ y, ‖f y‖ ≤ A * Real.exp (a * |y|))
     (h' : ∀ y, ‖g y‖ ≤ B * Real.exp (b * |y|)) (x : ℝ) :
     volt l (fun y => f y - g y) x = volt l f x - volt l g x := by
@@ -179,7 +179,7 @@ theorem eq_mul_jost {l : ℂ} (hl : l ≠ 0) {u : ℝ → ℂ} (hu : Continuous 
     · gcongr; exact le_max_left _ _
     · gcongr; exact le_max_right _ _
   refine sub_eq_zero.1 (volt_unique (l := l) h3 (fun x => ?_) x)
-  rw [volt_sub hl hu (by fun_prop) h h2, volt_const_mul, hc x]
+  rw [volt_sub l hu (by fun_prop) h h2, volt_const_mul, hc x]
   nth_rw 1 [jost_eq hl x]
   ring
 
