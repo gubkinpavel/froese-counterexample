@@ -80,6 +80,52 @@ def IsContinuityAngle (F : ℂ → ℂ) (ρ θ : ℝ) : Prop :=
       (zeroCount F (sector r (θ - η) (θ + η)) : ℝ≥0∞) / ENNReal.ofReal (r ^ ρ)) atTop)
     (𝓝[>] 0) (𝓝 0)
 
+/-- `μ` is the asymptotic angular distribution of the zeros of `F` at order `ρ`: the measures
+`r^{-ρ} ∑_{0<|z|<r, F(z)=0} δ_{arg z}` on the circle, with multiplicities, converge weakly to `μ`
+as `r → ∞`. -/
+def HasAngularDistribution (F : ℂ → ℂ) (ρ : ℝ) (μ : Measure Circle) : Prop :=
+  ∀ g : C(Circle, NNReal), Tendsto (fun r : ℝ =>
+      (∑' z : {z : ℂ | 0 < ‖z‖ ∧ ‖z‖ < r},
+        (analyticOrderAt F z : ℝ≥0∞) * (g (Circle.exp (arg z)) : ℝ≥0∞)) / ENNReal.ofReal (r ^ ρ))
+    atTop (𝓝 (∫⁻ ω, (g ω : ℝ≥0∞) ∂μ))
+
+/-! ### Froese's conjecture and outgoing solutions -/
+
+/-- `V` is superexponentially decreasing: for every `a > 0` there is `C` with
+`|V(x)| ≤ C e^{-a|x|}`. -/
+def SuperexpDecreasing (V : ℝ → ℝ) : Prop :=
+  ∀ a : ℝ, 0 < a → ∃ C : ℝ, ∀ x : ℝ, |V x| ≤ C * Real.exp (-a * |x|)
+
+/-- Froese's conjecture (Conjecture 1.2 of Froese, *Asymptotic distribution of resonances in one
+dimension*, 1997) in the counting form (1.3): if `V` is real and superexponentially decreasing and
+`V̂` has order `ρ > 0`, normal type and completely regular growth, then
+`n(r,α,β) - n_Φ(r,α,β) = o(r^ρ)` for all sectors of the open lower half-plane bounded by
+continuity points of the angular distribution of the zeros of `Φ_V`.
+
+Froese asserts that the two angular distributions are identical, without restricting the sectors
+to the lower half-plane. The restrictions made here (real `V`, normal type, the lower half-plane,
+continuity points) only weaken the conjecture, and so strengthen its negation. The counts are
+finite: `k D(k)` and `Φ_V` extend to entire functions that are not identically zero. -/
+def FroeseConjecture : Prop :=
+  ∀ (V : ℝ → ℝ) (ρ τ : ℝ), Measurable V → SuperexpDecreasing V → 0 < ρ → 0 < τ →
+    HasOrder (fourierC V) ρ → HasType (fourierC V) ρ τ →
+    CompletelyRegularGrowth (fourierC V) ρ →
+    ∀ α β : ℝ, -Real.pi < α → α < β → β < 0 →
+      IsContinuityAngle (Phi V) ρ α → IsContinuityAngle (Phi V) ρ β →
+      Tendsto (fun r : ℝ => (((zeroCount (fredholmD V) (sector r α β)).toNat : ℝ) -
+        ((zeroCount (Phi V) (sector r α β)).toNat : ℝ)) / r ^ ρ) atTop (𝓝 0)
+
+/-- `f` is an outgoing solution of `-f'' + V f = k² f`: for some constants `c₊`, `c₋`,
+`f(x) = e^{ikx} (c₊ + O(e^{-ax}))` as `x → +∞` and `f(x) = e^{-ikx} (c₋ + O(e^{ax}))` as
+`x → -∞`, for every `a > 0`. For `Im k < 0` the function `e^{ikx}` grows at `+∞`, and the
+superexponentially small error is what excludes an admixture of the decaying solution. Thus `f`
+is a multiple of each of the two Jost solutions. -/
+def IsOutgoing (V : ℝ → ℝ) (k : ℂ) (f : ℝ → ℂ) : Prop :=
+  ContDiff ℝ 2 f ∧ (∀ x : ℝ, -deriv (deriv f) x + (V x : ℂ) * f x = k ^ 2 * f x) ∧
+    ∃ cp cm : ℂ, ∀ a : ℝ, 0 < a →
+      ((fun x : ℝ => f x * cexp (-I * k * x) - cp) =O[atTop] fun x => Real.exp (-a * x)) ∧
+      ((fun x : ℝ => f x * cexp (I * k * x) - cm) =O[atBot] fun x => Real.exp (a * x))
+
 /-! ### The example -/
 
 /-- The potential (1.4), `V(x) = e^{-x²} cos(2x²)`. -/

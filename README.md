@@ -12,7 +12,15 @@ For `V(x) = exp(-x²) cos(2x²)` there is a sector about the negative imaginary 
 Schrödinger operator `-d²/dx² + V` has only finitely many resonances, while the function
 `1 + V̂(2k) V̂(-2k)` has `4r²/(5π) + O(1)` zeros of modulus less than `r`. Froese's conjecture
 predicts that the two counts differ by `o(r²)`. Resonances are the zeros of the Fredholm
-determinant `det (I + K(k))`, which is defined here by its Fredholm series.
+determinant `det (I + K(k))`, which is defined here by its Fredholm series. They are also
+characterized by outgoing solutions of the Schrödinger equation. The identification with the poles
+of the weighted resolvent is not formalized.
+
+The negation of the conjecture is stated for its counting form, for real potentials and sectors of
+the lower half-plane bounded by continuity points of the angular distribution.
+
+The planned proof follows the manuscript except for formula (3.2), which is derived from Jost
+solutions instead of trace-class operators.
 
 ## Layout
 

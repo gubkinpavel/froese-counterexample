@@ -18,7 +18,9 @@ For the potential `V(x) = exp(-x²) cos(2x²)` the function `Φ_V(k) = 1 + V̂(2
 (`phi_zeroCount`), while the Fredholm determinant `D(k)` of `I + K(k)`, whose zeros in the open
 lower half-plane are the resonances of `-d²/dx² + V`, has only finitely many zeros there
 (`resonance_zeroCount_bounded`). Froese's conjecture predicts that the two counting functions
-differ by `o(r²)` (`froese_prediction_fails`).
+differ by `o(r²)`; this fails (`froese_prediction_fails`), so the conjecture is false
+(`not_froeseConjecture`). The zeros of `D` are characterized by outgoing solutions of the
+Schrödinger equation (`fredholmD_eq_zero_iff_outgoing`).
 
 The determinant is defined by its Fredholm series. Zeros are counted with multiplicity,
 in `ℕ∞`, so no finiteness is hidden in the counting function.
@@ -105,6 +107,52 @@ def IsContinuityAngle (F : ℂ → ℂ) (ρ θ : ℝ) : Prop :=
       (zeroCount F (sector r (θ - η) (θ + η)) : ℝ≥0∞) / ENNReal.ofReal (r ^ ρ)) atTop)
     (𝓝[>] 0) (𝓝 0)
 
+/-- `μ` is the asymptotic angular distribution of the zeros of `F` at order `ρ`: the measures
+`r^{-ρ} ∑_{0<|z|<r, F(z)=0} δ_{arg z}` on the circle, with multiplicities, converge weakly to `μ`
+as `r → ∞`. -/
+def HasAngularDistribution (F : ℂ → ℂ) (ρ : ℝ) (μ : Measure Circle) : Prop :=
+  ∀ g : C(Circle, NNReal), Tendsto (fun r : ℝ =>
+      (∑' z : {z : ℂ | 0 < ‖z‖ ∧ ‖z‖ < r},
+        (analyticOrderAt F z : ℝ≥0∞) * (g (Circle.exp (arg z)) : ℝ≥0∞)) / ENNReal.ofReal (r ^ ρ))
+    atTop (𝓝 (∫⁻ ω, (g ω : ℝ≥0∞) ∂μ))
+
+/-! ### Froese's conjecture and outgoing solutions -/
+
+/-- `V` is superexponentially decreasing: for every `a > 0` there is `C` with
+`|V(x)| ≤ C e^{-a|x|}`. -/
+def SuperexpDecreasing (V : ℝ → ℝ) : Prop :=
+  ∀ a : ℝ, 0 < a → ∃ C : ℝ, ∀ x : ℝ, |V x| ≤ C * Real.exp (-a * |x|)
+
+/-- Froese's conjecture (Conjecture 1.2 of Froese, *Asymptotic distribution of resonances in one
+dimension*, 1997) in the counting form (1.3): if `V` is real and superexponentially decreasing and
+`V̂` has order `ρ > 0`, normal type and completely regular growth, then
+`n(r,α,β) - n_Φ(r,α,β) = o(r^ρ)` for all sectors of the open lower half-plane bounded by
+continuity points of the angular distribution of the zeros of `Φ_V`.
+
+Froese asserts that the two angular distributions are identical, without restricting the sectors
+to the lower half-plane. The restrictions made here (real `V`, normal type, the lower half-plane,
+continuity points) only weaken the conjecture, and so strengthen its negation. The counts are
+finite: `k D(k)` and `Φ_V` extend to entire functions that are not identically zero. -/
+def FroeseConjecture : Prop :=
+  ∀ (V : ℝ → ℝ) (ρ τ : ℝ), Measurable V → SuperexpDecreasing V → 0 < ρ → 0 < τ →
+    HasOrder (fourierC V) ρ → HasType (fourierC V) ρ τ →
+    CompletelyRegularGrowth (fourierC V) ρ →
+    ∀ α β : ℝ, -Real.pi < α → α < β → β < 0 →
+      IsContinuityAngle (Phi V) ρ α → IsContinuityAngle (Phi V) ρ β →
+      Tendsto (fun r : ℝ => (((zeroCount (fredholmD V) (sector r α β)).toNat : ℝ) -
+        ((zeroCount (Phi V) (sector r α β)).toNat : ℝ)) / r ^ ρ) atTop (𝓝 0)
+
+/-- `f` is an outgoing solution of `-f'' + V f = k² f`: for some constants `c₊`, `c₋`,
+`f(x) = e^{ikx} (c₊ + O(e^{-ax}))` as `x → +∞` and `f(x) = e^{-ikx} (c₋ + O(e^{ax}))` as
+`x → -∞`, for every `a > 0`. For `Im k < 0` the function `e^{ikx}` grows at `+∞`, and the
+superexponentially small error is what excludes an admixture of the decaying solution. Thus `f`
+is a multiple of each of the two Jost solutions. -/
+def IsOutgoing (V : ℝ → ℝ) (k : ℂ) (f : ℝ → ℂ) : Prop :=
+  ContDiff ℝ 2 f ∧ (∀ x : ℝ, -deriv (deriv f) x + (V x : ℂ) * f x = k ^ 2 * f x) ∧
+    ∃ cp cm : ℂ, ∀ a : ℝ, 0 < a →
+      ((fun x : ℝ => f x * cexp (-I * k * x) - cp) =O[atTop] fun x => Real.exp (-a * x)) ∧
+      ((fun x : ℝ => f x * cexp (I * k * x) - cm) =O[atBot] fun x => Real.exp (a * x))
+
 /-! ### The example -/
 
 /-- The potential (1.4), `V(x) = e^{-x²} cos(2x²)`. -/
@@ -119,6 +167,16 @@ def thetaPlus (ε : ℝ) : ℝ := -(Real.pi / 2) + ε
 /-- The closed sector `S_ε = {k ≠ 0 : θ₋ ≤ arg k ≤ θ₊}`. -/
 def closedSector (ε : ℝ) : Set ℂ :=
   {k | k ≠ 0 ∧ thetaMinus ε ≤ arg k ∧ arg k ≤ thetaPlus ε}
+--@ end
+
+/-! ### Continuity points -/
+
+--@ pending
+/-- `IsContinuityAngle` has its usual meaning: if the zeros of `F` have an asymptotic angular
+distribution `μ`, then `θ` is a continuity angle exactly when `μ` has no atom at `e^{iθ}`. -/
+theorem isContinuityAngle_iff (F : ℂ → ℂ) (ρ : ℝ) (μ : Measure Circle) [IsFiniteMeasure μ]
+    (hμ : HasAngularDistribution F ρ μ) (θ : ℝ) :
+    IsContinuityAngle F ρ θ ↔ μ {Circle.exp θ} = 0 := by
 --@ end
 
 /-! ### Theorem 1.1 -/
@@ -162,6 +220,15 @@ theorem fredholmD_wellDefined :
 --@ end
 
 --@ pending
+/-- The zeros of `D` are the resonances of `H_V = -d²/dx² + V` in terms of the differential
+equation: for `k ≠ 0`, `D(k) = 0` if and only if `-f'' + V f = k² f` has a nonzero outgoing
+solution, that is, the two Jost solutions are linearly dependent. The identification with the
+poles of the weighted resolvent `u (H_V - k²)⁻¹ v` is not formalized. -/
+theorem fredholmD_eq_zero_iff_outgoing (k : ℂ) (hk : k ≠ 0) :
+    fredholmD pot k = 0 ↔ ∃ f : ℝ → ℂ, f ≠ 0 ∧ IsOutgoing pot k f := by
+--@ end
+
+--@ pending
 /-- **Theorem 1.2**, formula (1.6): `D(k) = π/(800 k⁶) e^{-k²} (1 + O(1/|k|))` as `|k| → ∞`,
 uniformly in `S_ε`. -/
 theorem fredholmD_asymptotics (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arctan (1 / 3)) :
@@ -188,6 +255,11 @@ theorem froese_prediction_fails (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arct
       (((zeroCount (Phi pot) (sector r (thetaMinus ε) (thetaPlus ε))).toNat : ℝ) -
         ((zeroCount (fredholmD pot) (sector r (thetaMinus ε) (thetaPlus ε))).toNat : ℝ)) / r ^ 2)
       atTop (𝓝 (4 / (5 * Real.pi))) := by
+--@ end
+
+--@ pending
+/-- Froese's conjecture is false. The potential `V(x) = e^{-x²} cos(2x²)` is a counterexample. -/
+theorem not_froeseConjecture : ¬ FroeseConjecture := by
 --@ end
 
 end Froese

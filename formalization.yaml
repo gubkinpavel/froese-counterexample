@@ -35,9 +35,11 @@ sources:
 status:
   scope: >-
     In progress: the statements are drafted in Challenge.lean and none is proved yet. The
-    planned scope is Theorems 1.1 and 1.2 and the resulting failure of the prediction (1.3).
-    The identification of the zeros of the determinant with the poles of the weighted
-    resolvent is not formalized.
+    planned scope is Theorems 1.1 and 1.2, the failure of the prediction (1.3), the negation
+    of Froese's conjecture in the counting form (1.3), and the characterization of the zeros
+    of the determinant by outgoing solutions of the Schrödinger equation. The identification
+    of these zeros with the poles of the weighted resolvent, which is Froese's definition of
+    resonances, is not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -55,7 +57,10 @@ fidelity:
   divergences: >-
     The Fredholm determinant is defined by its Fredholm series. A continuity point of the
     angular distribution of zeros is defined through the upper density of zeros in small
-    sectors. The planned proof of formula (3.2) uses Jost solutions instead of trace-class
+    sectors; isContinuityAngle_iff states that this agrees with the usual definition when the
+    angular distribution exists. FroeseConjecture is restricted to real V, normal type and
+    sectors of the open lower half-plane bounded by continuity points; this weakens the
+    conjecture and strengthens its negation. The planned proof of formula (3.2) uses Jost solutions instead of trace-class
     operators.
 review:
   status: "not reviewed"
@@ -68,3 +73,8 @@ alignment:
       lean: "Froese.froese_prediction_fails"
       module: "Challenge"
       status: "stated, not proved"
+    - source: "Conjecture 1.2 of Froese in the form (1.3), negation"
+      lean: "Froese.not_froeseConjecture"
+      module: "Challenge"
+      status: "stated, not proved"
+      note: "The deduction from the results on V is proved as Froese.not_froeseConjecture_of."

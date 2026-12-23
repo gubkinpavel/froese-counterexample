@@ -19,6 +19,9 @@ open MeasureTheory Filter Topology Complex
 namespace Froese
 
 
+/-! ### Continuity points -/
+
+
 /-! ### Theorem 1.1 -/
 
 
@@ -29,7 +32,9 @@ namespace Froese
 
 
 
+
 /-! ### Failure of the prediction -/
+
 
 
 end Froese
