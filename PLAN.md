@@ -73,8 +73,8 @@
 - `python3 scripts/generate-statements.py --final --check` — нет `pending`.
 - `python3 scripts/check-lean-sources.py`, `scripts/check-project.sh`,
   `scripts/verify-comparator.sh`, `ruby scripts/validate-formalization.rb`.
-- `docbuild`: сборка документации (`cd docbuild && lake build Froese:docs`) при настройке не
-  проверялась.
+- `docbuild`: сборка документации (`cd docbuild && lake build Froese:docs`). doc-gen4 видит только
+  модули, достижимые из `Froese.lean`; полноту этого списка проверяет `check-project.sh`.
 - Сверить каждую формулировку `Challenge.lean` с рукописью ещё раз, свежим взглядом.
 - Заполнить `formalization.yaml` окончательно: объём, расхождения, модели, `alignment`; обновить
   README и `project.description`.
@@ -99,7 +99,7 @@
 | 7 | готово | `PhiZeros`, `PhiCount`, `PhiContinuity`, `ContinuityAngle`, `Main`; `phi_zeroCount`, `phi_continuityAngles`, `isContinuityAngle_iff`, `froese_prediction_fails` |
 | 8 | готово | `FourierBounds`, `Growth`; `fourier_growth` |
 | 9 | готово | `Solution.lean` без `pending`; `not_froeseConjecture` |
-| 10 | не начат | |
+| 10 | готово | проверки раздела 4 пройдены, документация собрана; публикация и подача — только по запросу пользователя |
 
 ## 7. Журнал решений
 
@@ -118,3 +118,5 @@
    аналитична. Сами формулировки не менялись.
 8. 23.12.2026. В `review.status` указано `unchecked`: сверку формулировок с рукописью делал
    только ИИ-агент.
+9. 23.12.2026. Добавлен корневой модуль `Froese.lean`: без него doc-gen4 завершался успешно, но
+   не документировал ни одного файла проекта.
