@@ -29,6 +29,11 @@ cached_toolchain = root / ".lake/packages/mathlib/lean-toolchain"
 if cached_toolchain.is_file() and cached_toolchain.read_text().strip() != (root / "lean-toolchain").read_text().strip():
     raise SystemExit("Lean toolchain differs from the checked-out Mathlib toolchain")
 
+# doc-gen4 documents only what the root module imports.
+imported = set(re.findall(r"^public import Froese\.(\w+)$", (root / "Froese.lean").read_text(), re.M))
+if imported != {p.stem for p in (root / "Froese").glob("*.lean")}:
+    raise SystemExit("Froese.lean does not import exactly the modules of Froese/")
+
 config = json.loads((root / "comparator.json").read_text())
 if (config["challenge_module"], config["solution_module"]) != ("Challenge", "Solution"):
     raise SystemExit("Expected the two root modules in comparator.json")
@@ -72,7 +77,7 @@ ruby -ryaml -e '
 
 # No sorry, admit, native_decide or new axioms outside Challenge.lean.
 if grep -rnE '\b(sorry|admit|native_decide)\b|^\s*(private |protected )?axiom ' --include='*.lean' \
-    Froese Solution.lean; then
+    Froese Froese.lean Solution.lean; then
   echo "Forbidden token found outside Challenge.lean" >&2
   exit 1
 fi
