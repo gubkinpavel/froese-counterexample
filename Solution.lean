@@ -1,6 +1,7 @@
 module
 
 public import Froese.Defs
+public import Froese.DetAnalytic
 
 /-!
 # Solution
@@ -29,6 +30,15 @@ namespace Froese
 
 /-! ### Theorem 1.2 -/
 
+/-- The Fredholm series converges absolutely for `k ≠ 0`, together with the integrals in its
+terms, and `D` is analytic there. -/
+theorem fredholmD_wellDefined :
+    (∀ k : ℂ, k ≠ 0 → ∀ n : ℕ, Integrable fun x : Fin n → ℝ =>
+      Matrix.det (Matrix.of fun i j => kernelK pot k (x i) (x j))) ∧
+    (∀ k : ℂ, k ≠ 0 → Summable fun n : ℕ => ‖((n.factorial : ℂ))⁻¹ *
+      ∫ x : Fin n → ℝ, Matrix.det (Matrix.of fun i j => kernelK pot k (x i) (x j))‖) ∧
+    DifferentiableOn ℂ (fredholmD pot) {0}ᶜ := by
+  exact fredholmD_wellDefined'
 
 
 

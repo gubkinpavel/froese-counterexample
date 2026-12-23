@@ -4,6 +4,7 @@ module
 public import Mathlib
 --@ solution
 public import Froese.Defs
+public import Froese.DetAnalytic
 --@ end
 
 --@ challenge
@@ -208,7 +209,6 @@ theorem phi_zeroCount (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arctan (1 / 3)
 
 /-! ### Theorem 1.2 -/
 
---@ pending
 /-- The Fredholm series converges absolutely for `k ≠ 0`, together with the integrals in its
 terms, and `D` is analytic there. -/
 theorem fredholmD_wellDefined :
@@ -217,6 +217,8 @@ theorem fredholmD_wellDefined :
     (∀ k : ℂ, k ≠ 0 → Summable fun n : ℕ => ‖((n.factorial : ℂ))⁻¹ *
       ∫ x : Fin n → ℝ, Matrix.det (Matrix.of fun i j => kernelK pot k (x i) (x j))‖) ∧
     DifferentiableOn ℂ (fredholmD pot) {0}ᶜ := by
+--@ proof
+  exact fredholmD_wellDefined'
 --@ end
 
 --@ pending
