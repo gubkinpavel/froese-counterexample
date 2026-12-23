@@ -2,6 +2,7 @@ module
 
 public import Froese.Defs
 public import Froese.DetAnalytic
+public import Froese.Resonances
 
 /-!
 # Solution
@@ -41,7 +42,19 @@ theorem fredholmD_wellDefined :
   exact fredholmD_wellDefined'
 
 
+/-- **Theorem 1.2**, formula (1.6): `D(k) = π/(800 k⁶) e^{-k²} (1 + O(1/|k|))` as `|k| → ∞`,
+uniformly in `S_ε`. -/
+theorem fredholmD_asymptotics (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arctan (1 / 3)) :
+    ∃ C R : ℝ, 0 < R ∧ ∀ k ∈ closedSector ε, R ≤ ‖k‖ →
+      ‖fredholmD pot k / (Real.pi / (800 * k ^ 6) * cexp (-k ^ 2)) - 1‖ ≤ C / ‖k‖ := by
+  exact fredholmD_asymptotics' ε hε hε'
 
+/-- **Theorem 1.2**, conclusion: the sector contains finitely many zeros of `D`, that is,
+`n(r, θ₋, θ₊) = O(1)`, with multiplicities. -/
+theorem resonance_zeroCount_bounded (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arctan (1 / 3)) :
+    ∃ N : ℕ, ∀ r : ℝ,
+      zeroCount (fredholmD pot) (sector r (thetaMinus ε) (thetaPlus ε)) ≤ N := by
+  exact resonance_zeroCount_bounded' ε hε hε'
 
 /-! ### Failure of the prediction -/
 

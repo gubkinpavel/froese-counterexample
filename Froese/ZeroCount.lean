@@ -50,6 +50,18 @@ theorem zeroCount_mono (F : ℂ → ℂ) {S T : Set ℂ} (h : S ⊆ T) :
   rw [← ENat.toENNReal_le, zeroCount_toENNReal, zeroCount_toENNReal]
   exact tsum_le_tsum fun z => indicator_le_indicator_of_subset h (fun _ => zero_le) z
 
+/-- Only the zeros matter. -/
+theorem zeroCount_le_of_zeros {F : ℂ → ℂ} {S T : Set ℂ} (h : ∀ z ∈ S, F z = 0 → z ∈ T) :
+    zeroCount F S ≤ zeroCount F T := by
+  rw [← ENat.toENNReal_le, zeroCount_toENNReal, zeroCount_toENNReal]
+  refine tsum_le_tsum fun z => ?_
+  by_cases hS : z ∈ S
+  · by_cases h0 : F z = 0
+    · simp only [indicator_of_mem hS, indicator_of_mem (h z hS h0), le_refl]
+    · rw [indicator_of_mem hS, analyticOrderAt_eq_zero.2 (Or.inr h0)]
+      simp
+  · rw [indicator_of_notMem hS]; exact zero_le
+
 theorem zeroCount_congr {F G : ℂ → ℂ} {S : Set ℂ}
     (h : ∀ z ∈ S, analyticOrderAt F z = analyticOrderAt G z) :
     zeroCount F S = zeroCount G S :=

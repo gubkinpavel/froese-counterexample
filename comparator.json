@@ -2,7 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Froese.fredholmD_wellDefined"
+    "Froese.fredholmD_wellDefined",
+    "Froese.fredholmD_asymptotics",
+    "Froese.resonance_zeroCount_bounded"
   ],
   "definition_names": [],
   "permitted_axioms": [
