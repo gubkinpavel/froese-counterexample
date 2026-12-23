@@ -58,7 +58,7 @@
 | 3 | готово | `Volterra`, `Jost`, `FredholmSeries`, `OutgoingTails`, `Outgoing`; `fredholmD_eq_zero_iff_outgoing` |
 | 4 | готово | `Scattering`, `Born`; вместо (3.2) — `fredholmD_mul_neg`: `D(k)D(−k) = 1 − β²` |
 | 5 | готово | `QuadraticTerm`, `QuadraticAsymptotics`, `DetAsymptotics`, `Resonances`; `fredholmD_asymptotics`, `resonance_zeroCount_bounded` |
-| 6 | `ZeroCount`, `CosEquation` | нули (2.3): локализация, единственность и простота в каждом круге |
+| 6 | готово | `CosEquation`, `CosRoots`; вместо Руше — теорема об обратной функции для `e^w sin 2w` |
 | 7 | `PhiZeros`, `ContinuityAngle` | `phi_zeroCount`, `phi_continuityAngles`, `isContinuityAngle_iff` |
 | 8 | `ExpSum`, `Growth` | лемма 2.1 при `m = 2`, `fourier_growth` |
 | 9 | `Main`, `Conjecture` | `froese_prediction_fails`, `not_froeseConjecture`, `Solution.lean` без `pending` |
@@ -95,7 +95,7 @@
 | 3 | готово | `Volterra`, `Jost`, `FredholmSeries`, `OutgoingTails`, `Outgoing`; `fredholmD_eq_zero_iff_outgoing` |
 | 4 | готово | `Scattering`, `Born`; вместо (3.2) — `fredholmD_mul_neg`: `D(k)D(−k) = 1 − β²` |
 | 5 | готово | `QuadraticTerm`, `QuadraticAsymptotics`, `DetAsymptotics`, `Resonances`; `fredholmD_asymptotics`, `resonance_zeroCount_bounded` |
-| 6 | не начат | |
+| 6 | готово | `CosEquation`, `CosRoots`; вместо Руше — теорема об обратной функции для `e^w sin 2w` |
 | 7 | не начат | |
 | 8 | не начат | |
 | 9 | частично | `not_froeseConjecture_of` доказана в `Froese/Conjecture.lean` при условии результатов о `V` |

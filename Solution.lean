@@ -4,6 +4,7 @@ public import Froese.Defs
 public import Froese.DetAnalytic
 public import Froese.Resonances
 public import Froese.Outgoing
+public import Froese.PhiCount
 
 /-!
 # Solution
@@ -29,6 +30,13 @@ namespace Froese
 
 
 
+/-- **Theorem 1.1**, formula (1.5): `Φ_V` is entire and the number of its zeros in the sector is
+`4r²/(5π) + O(1)`. -/
+theorem phi_zeroCount (ε : ℝ) (hε : 0 < ε) (hε' : ε < Real.arctan (1 / 3)) :
+    Differentiable ℂ (Phi pot) ∧ ∃ C : ℝ, ∀ r : ℝ, 0 < r →
+      ∃ n : ℕ, zeroCount (Phi pot) (sector r (thetaMinus ε) (thetaPlus ε)) = n ∧
+        |(n : ℝ) - 4 / (5 * Real.pi) * r ^ 2| ≤ C := by
+  exact phi_zeroCount' ε hε hε'
 
 /-! ### Theorem 1.2 -/
 
