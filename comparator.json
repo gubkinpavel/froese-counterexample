@@ -2,6 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "Froese.isContinuityAngle_iff",
     "Froese.phi_continuityAngles",
     "Froese.phi_zeroCount",
     "Froese.fredholmD_wellDefined",

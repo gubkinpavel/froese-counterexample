@@ -7,6 +7,7 @@ public import Froese.Outgoing
 public import Froese.PhiCount
 public import Froese.PhiContinuity
 public import Froese.Main
+public import Froese.ContinuityAngle
 
 /-!
 # Solution
@@ -27,6 +28,12 @@ namespace Froese
 
 /-! ### Continuity points -/
 
+/-- `IsContinuityAngle` has its usual meaning: if the zeros of `F` have an asymptotic angular
+distribution `μ`, then `θ` is a continuity angle exactly when `μ` has no atom at `e^{iθ}`. -/
+theorem isContinuityAngle_iff (F : ℂ → ℂ) (ρ : ℝ) (μ : Measure Circle) [IsFiniteMeasure μ]
+    (hμ : HasAngularDistribution F ρ μ) (θ : ℝ) :
+    IsContinuityAngle F ρ θ ↔ μ {Circle.exp θ} = 0 := by
+  exact isContinuityAngle_iff' F ρ μ hμ θ
 
 /-! ### Theorem 1.1 -/
 
