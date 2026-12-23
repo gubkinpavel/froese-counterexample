@@ -55,7 +55,7 @@
 | 0 | готово | `Froese/ZeroCount.lean`; `zeroCount` не имеет ложных значений, пример с сектором |
 | 1 | `Potential` | `\|V\| ≤ e^{-x²}`, чётность, интегрируемость `e^{a\|x\|}V`, формула (2.2) для `V̂` |
 | 2 | готово | `SymmetricIntegral`, `SortedDet`, `FredholmSeries`, `HolomorphicIntegral`, `DetAnalytic`; `fredholmD_wellDefined`, `fredholmD_eq_jost` |
-| 3 | частично | `Volterra`, `Jost`, `FredholmSeries`: `D = 1 − (1/2λ)∫V m`; осталось `fredholmD_eq_zero_iff_outgoing` |
+| 3 | готово | `Volterra`, `Jost`, `FredholmSeries`, `OutgoingTails`, `Outgoing`; `fredholmD_eq_zero_iff_outgoing` |
 | 4 | готово | `Scattering`, `Born`; вместо (3.2) — `fredholmD_mul_neg`: `D(k)D(−k) = 1 − β²` |
 | 5 | готово | `QuadraticTerm`, `QuadraticAsymptotics`, `DetAsymptotics`, `Resonances`; `fredholmD_asymptotics`, `resonance_zeroCount_bounded` |
 | 6 | `ZeroCount`, `CosEquation` | нули (2.3): локализация, единственность и простота в каждом круге |
@@ -92,7 +92,7 @@
 | 0 | готово | `Froese/ZeroCount.lean`; `zeroCount` не имеет ложных значений, пример с сектором |
 | 1 | готово | `Froese/Potential.lean`; (2.2) — `fourierC_pot` |
 | 2 | готово | `SymmetricIntegral`, `SortedDet`, `FredholmSeries`, `HolomorphicIntegral`, `DetAnalytic`; `fredholmD_wellDefined`, `fredholmD_eq_jost` |
-| 3 | частично | `Volterra`, `Jost`, `FredholmSeries`: `D = 1 − (1/2λ)∫V m`; осталось `fredholmD_eq_zero_iff_outgoing` |
+| 3 | готово | `Volterra`, `Jost`, `FredholmSeries`, `OutgoingTails`, `Outgoing`; `fredholmD_eq_zero_iff_outgoing` |
 | 4 | готово | `Scattering`, `Born`; вместо (3.2) — `fredholmD_mul_neg`: `D(k)D(−k) = 1 − β²` |
 | 5 | готово | `QuadraticTerm`, `QuadraticAsymptotics`, `DetAsymptotics`, `Resonances`; `fredholmD_asymptotics`, `resonance_zeroCount_bounded` |
 | 6 | не начат | |

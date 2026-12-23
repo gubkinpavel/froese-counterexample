@@ -3,6 +3,7 @@ module
 public import Froese.Defs
 public import Froese.DetAnalytic
 public import Froese.Resonances
+public import Froese.Outgoing
 
 /-!
 # Solution
@@ -41,6 +42,13 @@ theorem fredholmD_wellDefined :
     DifferentiableOn ℂ (fredholmD pot) {0}ᶜ := by
   exact fredholmD_wellDefined'
 
+/-- The zeros of `D` are the resonances of `H_V = -d²/dx² + V` in terms of the differential
+equation: for `k ≠ 0`, `D(k) = 0` if and only if `-f'' + V f = k² f` has a nonzero outgoing
+solution, that is, the two Jost solutions are linearly dependent. The identification with the
+poles of the weighted resolvent `u (H_V - k²)⁻¹ v` is not formalized. -/
+theorem fredholmD_eq_zero_iff_outgoing (k : ℂ) (hk : k ≠ 0) :
+    fredholmD pot k = 0 ↔ ∃ f : ℝ → ℂ, f ≠ 0 ∧ IsOutgoing pot k f := by
+  exact fredholmD_eq_zero_iff_outgoing' k hk
 
 /-- **Theorem 1.2**, formula (1.6): `D(k) = π/(800 k⁶) e^{-k²} (1 + O(1/|k|))` as `|k| → ∞`,
 uniformly in `S_ε`. -/

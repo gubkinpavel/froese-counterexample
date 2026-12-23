@@ -3,6 +3,7 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Froese.fredholmD_wellDefined",
+    "Froese.fredholmD_eq_zero_iff_outgoing",
     "Froese.fredholmD_asymptotics",
     "Froese.resonance_zeroCount_bounded"
   ],
