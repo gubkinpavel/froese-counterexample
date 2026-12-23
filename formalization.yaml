@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Draft: update scope, automation, review and alignment as the proofs are completed.
 version: "v0.4"
 project:
   name: "A counterexample to Froese's conjecture on resonances in one dimension"
   description: >-
-    Work in progress. Lean formalization of a counterexample to Froese's conjecture on the
-    angular distribution of resonances of the Schrödinger operator on the line. For the
-    potential V(x) = exp(-x^2) cos(2x^2), a sector about the negative imaginary axis contains
-    only finitely many resonances, while 1 + V^(2k) V^(-2k) has 4r^2/(5 pi) + O(1) zeros of
-    modulus less than r there.
+    Lean formalization of a counterexample to Froese's conjecture on the angular distribution of
+    resonances of the Schrödinger operator on the line. For the potential
+    V(x) = exp(-x^2) cos(2x^2), whose Fourier transform V^ has order two, normal type and
+    completely regular growth, a sector about the negative imaginary axis contains only finitely
+    many zeros of the Fredholm determinant D(k) = det(I + K(k)), that is, finitely many
+    resonances, while 1 + V^(2k) V^(-2k) has 4r^2/(5 pi) + O(1) zeros of modulus less than r
+    there. Hence the counting form of the conjecture is false. The formalization also proves the
+    asymptotics of D in the sector and characterizes the zeros of D by outgoing solutions of the
+    Schrödinger equation. The determinant is defined by its Fredholm series; the identification
+    of its zeros with the poles of the weighted resolvent is not formalized.
   authors: ["Pavel Gubkin"]
   responsible_maintainers: ["Pavel Gubkin"]
   license: "Apache-2.0"
@@ -37,12 +41,14 @@ sources:
     relationship: "background"
 status:
   scope: >-
-    In progress: the statements are drafted in Challenge.lean and none is proved yet. The
-    planned scope is Theorems 1.1 and 1.2, the failure of the prediction (1.3), the negation
-    of Froese's conjecture in the counting form (1.3), and the characterization of the zeros
-    of the determinant by outgoing solutions of the Schrödinger equation. The identification
-    of these zeros with the poles of the weighted resolvent, which is Froese's definition of
-    resonances, is not formalized.
+    All theorems of Challenge.lean are proved: Theorems 1.1 and 1.2 of the manuscript, the failure
+    of the prediction (1.3), the negation of Froese's conjecture in the counting form (1.3), the
+    convergence of the Fredholm series, the characterization of the zeros of the determinant by
+    outgoing solutions of the Schrödinger equation, and the meaning of continuity points. Not
+    formalized: the identification of the zeros of the determinant with the poles of the weighted
+    resolvent, which is Froese's definition of resonances; Levin's theorem on the existence of the
+    angular distribution; the completely regular growth of Phi_V and the case m = 3 of Lemma 2.1;
+    the remarks at the end of Sections 2 and 3.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -54,30 +60,78 @@ automation:
       tool_setup: "Lean and Mathlib via Lake in the local repository."
   spend_usd: "not tracked"
   notes: >-
-    Pavel Gubkin supplied the manuscript. Claude Opus 5.6 drafted the statements and the
-    project instructions.
+    Pavel Gubkin supplied the manuscript and decided the scope. Claude Opus 5.6 drafted the
+    statements, the project instructions and the proof plan, and then wrote all Lean proofs
+    autonomously. The proofs are checked by Lean and Comparator.
 fidelity:
   divergences: >-
-    The Fredholm determinant is defined by its Fredholm series. A continuity point of the
-    angular distribution of zeros is defined through the upper density of zeros in small
-    sectors; isContinuityAngle_iff states that this agrees with the usual definition when the
+    Statements. The Fredholm determinant is defined by its Fredholm series. A continuity point of
+    the angular distribution of zeros is defined through the upper density of zeros in small
+    sectors; isContinuityAngle_iff proves that this agrees with the usual definition when the
     angular distribution exists. FroeseConjecture is restricted to real V, normal type and
     sectors of the open lower half-plane bounded by continuity points; this weakens the
-    conjecture and strengthens its negation. The planned proof of formula (3.2) uses Jost solutions instead of trace-class
-    operators.
+    conjecture and strengthens its negation. In IsOutgoing the error terms are
+    superexponentially small, since for Im k < 0 the leading asymptotics alone does not determine
+    a Jost solution. The exceptional radii in completely regular growth also exclude zeros of the
+    function. Proofs. The Fredholm series is expressed through the Jost solution
+    by evaluating the kernel determinants on ordered points. Formula (3.2), obtained in the
+    manuscript from a rank-two perturbation of trace-class operators, is replaced by
+    D(k)D(-k) = 1 - beta^2, derived from the Volterra equations for the Jost solutions. The
+    Neumann series in Lemma 3.1 is replaced by a second order expansion with an exact remainder.
+    The zeros of Phi_V are located with the inverse function theorem instead of Rouché's theorem.
+    Lemma 2.1 is proved only for the Fourier transform of V, with an explicit exceptional set.
 review:
-  status: "not reviewed"
+  status: "unchecked"
   reviewers: []
-  notes: "The draft statements have not yet been audited against the manuscript by a person."
+  notes: >-
+    No person has audited the statements against the manuscript yet. The AI agent that wrote the
+    proofs compared them with the manuscript and found no mismatch beyond the divergences above.
 alignment:
   namespace: "Froese"
   statements:
-    - source: "Theorems 1.1 and 1.2 and the limit stated after them"
+    - source: "Theorem 1.1, growth of the Fourier transform"
+      lean: "Froese.fourier_growth"
+      module: "Solution"
+      status: "proved"
+      note: "The type is stated explicitly as 1/(4 sqrt 5)."
+    - source: "Theorem 1.1, continuity points"
+      lean: "Froese.phi_continuityAngles"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1, formula (1.5)"
+      lean: "Froese.phi_zeroCount"
+      module: "Solution"
+      status: "proved"
+      note: "Also states that Phi_V is entire."
+    - source: "Definition (1.1) of D(k)"
+      lean: "Froese.fredholmD_wellDefined"
+      module: "Solution"
+      status: "proved"
+      note: "Convergence and analyticity; the manuscript refers to Froese."
+    - source: "Theorem 1.2, formula (1.6)"
+      lean: "Froese.fredholmD_asymptotics"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.2, conclusion"
+      lean: "Froese.resonance_zeroCount_bounded"
+      module: "Solution"
+      status: "proved"
+    - source: "Limit stated after Theorem 1.2"
       lean: "Froese.froese_prediction_fails"
-      module: "Challenge"
-      status: "stated, not proved"
+      module: "Solution"
+      status: "proved"
     - source: "Conjecture 1.2 of Froese in the form (1.3), negation"
       lean: "Froese.not_froeseConjecture"
-      module: "Challenge"
-      status: "stated, not proved"
-      note: "The deduction from the results on V is proved as Froese.not_froeseConjecture_of."
+      module: "Solution"
+      status: "proved"
+      note: "The definition FroeseConjecture is a weakened form of the conjecture, see divergences."
+    - source: "Remark on Jost solutions at the end of Section 3"
+      lean: "Froese.fredholmD_eq_zero_iff_outgoing"
+      module: "Solution"
+      status: "proved"
+      note: "A consequence of the Jost-Pais identity of the remark, proved directly."
+    - source: "Definition of continuity points in Section 2.1"
+      lean: "Froese.isContinuityAngle_iff"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "Lean, Mathlib and Comparator."

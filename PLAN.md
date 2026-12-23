@@ -43,7 +43,7 @@
 6. При `Im k < 0` условие `f ~ e^{ikx}` не определяет решение: можно добавить убывающее решение.
    Поэтому в `IsOutgoing` погрешность сверхэкспоненциально мала.
 
-Черновик формулировок компилируется, но доказательствами ещё не проверен.
+Все формулировки доказаны без изменения смысла.
 
 ## 3. Этапы
 
@@ -52,16 +52,16 @@
 
 | Этап | Модули (ориентировочно) | Результат |
 |---|---|---|
-| 0 | готово | `Froese/ZeroCount.lean`; `zeroCount` не имеет ложных значений, пример с сектором |
+| 0 | `Defs` | проверка формулировок: суммируемость в `ℕ∞`, простые примеры для `zeroCount` и `sector`, сверка с рукописью |
 | 1 | `Potential` | `\|V\| ≤ e^{-x²}`, чётность, интегрируемость `e^{a\|x\|}V`, формула (2.2) для `V̂` |
-| 2 | готово | `SymmetricIntegral`, `SortedDet`, `FredholmSeries`, `HolomorphicIntegral`, `DetAnalytic`; `fredholmD_wellDefined`, `fredholmD_eq_jost` |
-| 3 | готово | `Volterra`, `Jost`, `FredholmSeries`, `OutgoingTails`, `Outgoing`; `fredholmD_eq_zero_iff_outgoing` |
-| 4 | готово | `Scattering`, `Born`; вместо (3.2) — `fredholmD_mul_neg`: `D(k)D(−k) = 1 − β²` |
-| 5 | готово | `QuadraticTerm`, `QuadraticAsymptotics`, `DetAsymptotics`, `Resonances`; `fredholmD_asymptotics`, `resonance_zeroCount_bounded` |
-| 6 | готово | `CosEquation`, `CosRoots`; вместо Руше — теорема об обратной функции для `e^w sin 2w` |
-| 7 | готово | `PhiZeros`, `PhiCount`, `PhiContinuity`, `ContinuityAngle`, `Main`; `phi_zeroCount`, `phi_continuityAngles`, `isContinuityAngle_iff`, `froese_prediction_fails` |
-| 8 | готово | `FourierBounds`, `Growth`; `fourier_growth` |
-| 9 | готово | `Solution.lean` без `pending`; `not_froeseConjecture` |
+| 2 | `SortedDet`, `FredholmSeries` | определитель упорядоченного ядра, сходимость и аналитичность ряда, `fredholmD_wellDefined` |
+| 3 | `Jost`, `JostDet` | решение Йоста через уравнение Вольтерры, `D = 1 − (1/2λ)∫V m`, вронскиан `w = 2λD`, целая `w`, `fredholmD_eq_zero_iff_outgoing` |
+| 4 | `LippmannSchwinger`, `RankTwo` | функция `ψ`, числа `A` и `B`, формула (3.2) |
+| 5 | `Amplitude`, `Quadratic`, `DetAsymptotics` | леммы 3.1 и 3.2, `fredholmD_asymptotics`, `resonance_zeroCount_bounded` |
+| 6 | `ZeroCount`, `CosEquation` | нули (2.3): локализация, единственность и простота в каждом круге |
+| 7 | `PhiZeros`, `ContinuityAngle` | `phi_zeroCount`, `phi_continuityAngles`, `isContinuityAngle_iff` |
+| 8 | `ExpSum`, `Growth` | лемма 2.1 при `m = 2`, `fourier_growth` |
+| 9 | `Main`, `Conjecture` | `froese_prediction_fails`, `not_froeseConjecture`, `Solution.lean` без `pending` |
 | 10 | — | подготовка к подаче (раздел 4) |
 
 ## 4. Подготовка к подаче
@@ -110,3 +110,11 @@
    `fredholmD_eq_zero_iff_outgoing` и `isContinuityAngle_iff`.
 4. 23.12.2026. Решения пользователя: рукопись (`froese.tex`, `froese.pdf`) распространяется под
    Apache-2.0, как и весь репозиторий (файл `NOTICE`); единственный автор — Pavel Gubkin.
+5. 23.12.2026. Отличия доказательства от первоначального маршрута перечислены в начале
+   `blueprint/route.md`. Вместо (3.2) доказано `D(k)D(−k) = 1 − β²`.
+6. 23.12.2026. `ampA` и `gam` определены как модуль и минус аргумент `√(π/c)`; явные значения
+   `A₀`, `γ` из рукописи для формулировок не нужны.
+7. 23.12.2026. В docstring `zeroCount` добавлено, что порядок равен нулю и там, где функция не
+   аналитична. Сами формулировки не менялись.
+8. 23.12.2026. В `review.status` указано `unchecked`: сверку формулировок с рукописью делал
+   только ИИ-агент.
