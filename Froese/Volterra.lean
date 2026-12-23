@@ -102,7 +102,9 @@ theorem integral_wt_le {N : ℝ} (hN : 0 < N) (x : ℝ) :
   have : 0 < Real.exp (-N * (Real.pi / 2)) / N := by positivity
   linarith
 
-theorem volt_bound {l : ℂ} {b N C : ℝ} (hb : 2 * ‖l‖ + 1 ≤ b) (hN : 0 < N) {f : ℝ → ℂ}
+theorem volt_bound {l : ℂ} {b N C : ℝ}
+    (hk : ∀ x y, x < y → ‖kap l (y - x)‖ ≤ Real.exp (b * |x|) * Real.exp (b * |y|))
+    (hN : 0 < N) {f : ℝ → ℂ}
     (hf : ∀ y, ‖f y‖ ≤ C * Real.exp (b * |y|) * wt N y) (x : ℝ) :
     ‖volt l f x‖ ≤ C * potM (2 * b) / N * Real.exp (b * |x|) * wt N x := by
   have hC : 0 ≤ C := by
@@ -111,13 +113,14 @@ theorem volt_bound {l : ℂ} {b N C : ℝ} (hb : 2 * ‖l‖ + 1 ≤ b) (hN : 0 
     exact nonneg_of_mul_nonneg_left h (mul_pos (Real.exp_pos _) (wt_pos _ _))
   have hint := ((integrable_wt hN.le).const_mul
     (C * potM (2 * b) * Real.exp (b * |x|))).integrableOn (s := Ioi x)
-  refine (norm_integral_le_of_norm_le hint (Eventually.of_forall fun y => ?_)).trans ?_
+  refine (norm_integral_le_of_norm_le hint
+    ((ae_restrict_mem measurableSet_Ioi).mono fun y hy => ?_)).trans ?_
   · rw [norm_mul, norm_mul, norm_real, Real.norm_eq_abs]
     calc ‖kap l (y - x)‖ * (|pot y| * ‖f y‖)
         ≤ (Real.exp (b * |x|) * Real.exp (b * |y|)) *
           (|pot y| * (C * Real.exp (b * |y|) * wt N y)) := by
           gcongr
-          · exact norm_kap_le_exp hb x y
+          · exact hk x y hy
           · exact hf y
       _ = C * Real.exp (b * |x|) * wt N y * (|pot y| * Real.exp (2 * b * |y|)) := by
           rw [show 2 * b * |y| = b * |y| + b * |y| by ring, Real.exp_add]; ring
@@ -157,7 +160,7 @@ theorem volt_unique {l : ℂ} {f : ℝ → ℂ} {C a : ℝ} (hf : ∀ y, ‖f y�
     | succ n ih =>
       intro y
       rw [h y]
-      refine (volt_bound hb hN ih y).trans (le_of_eq ?_)
+      refine (volt_bound (fun x y _ => norm_kap_le_exp hb x y) hN ih y).trans (le_of_eq ?_)
       simp only [N]
       field_simp
       ring

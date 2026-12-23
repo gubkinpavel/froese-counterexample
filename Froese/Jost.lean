@@ -28,12 +28,13 @@ def jostK (b : ℝ) : ℝ := Real.exp (2 * potM (2 * b) * 2) * Real.exp (2 * pot
 
 theorem jostK_pos (b : ℝ) : 0 < jostK b := by unfold jostK; positivity
 
-theorem voltIt_bound {l : ℂ} {b : ℝ} (hb : 2 * ‖l‖ + 1 ≤ b) (n : ℕ) (x : ℝ) :
+theorem voltIt_bound_of {l : ℂ} {b : ℝ} (hb0 : 0 ≤ b)
+    (hk : ∀ x y, x < y → ‖kap l (y - x)‖ ≤ Real.exp (b * |x|) * Real.exp (b * |y|))
+    (n : ℕ) (x : ℝ) :
     ‖voltIt l n x‖ ≤ jostK b * (1 / 2) ^ n * Real.exp (b * |x|) := by
   set N := 2 * potM (2 * b) with hNdef
   have hM := potM_pos (2 * b)
   have hN : 0 < N := by positivity
-  have hb0 : 0 ≤ b := le_trans (by positivity) hb
   have key : ∀ n : ℕ, ∀ y, ‖voltIt l n y‖ ≤ Real.exp (N * 2) * (1 / 2) ^ n *
       Real.exp (b * |y|) * wt N y := by
     intro n
@@ -46,7 +47,7 @@ theorem voltIt_bound {l : ℂ} {b : ℝ} (hb : 2 * ‖l‖ + 1 ≤ b) (n : ℕ) 
       nlinarith
     | succ n ih =>
       intro y
-      refine (volt_bound hb hN ih y).trans (le_of_eq ?_)
+      refine (volt_bound hk hN ih y).trans (le_of_eq ?_)
       simp only [N]
       field_simp
       ring
@@ -54,6 +55,10 @@ theorem voltIt_bound {l : ℂ} {b : ℝ} (hb : 2 * ‖l‖ + 1 ≤ b) (n : ℕ) 
   calc _ ≤ Real.exp (N * 2) * (1 / 2) ^ n * Real.exp (b * |x|) * Real.exp (N * 2) := by
         gcongr; exact wt_le hN.le x
     _ = _ := by rw [jostK]; ring
+
+theorem voltIt_bound {l : ℂ} {b : ℝ} (hb : 2 * ‖l‖ + 1 ≤ b) (n : ℕ) (x : ℝ) :
+    ‖voltIt l n x‖ ≤ jostK b * (1 / 2) ^ n * Real.exp (b * |x|) :=
+  voltIt_bound_of (le_trans (by positivity) hb) (fun x y _ => norm_kap_le_exp hb x y) n x
 
 theorem voltIt_bound' (l : ℂ) (n : ℕ) (x : ℝ) : ‖voltIt l n x‖ ≤
     jostK (2 * ‖l‖ + 1) * (1 / 2) ^ n * Real.exp ((2 * ‖l‖ + 1) * |x|) :=
@@ -80,6 +85,28 @@ theorem jost_bound {l : ℂ} {b : ℝ} (hb : 2 * ‖l‖ + 1 ≤ b) (x : ℝ) :
     ‖jost l x‖ ≤ 2 * jostK b * Real.exp (b * |x|) := by
   rw [← tsum_half]
   exact tsum_of_norm_bounded (summable_half _ _).hasSum (voltIt_bound hb · x)
+
+/-- For `Re λ < 0` and `|λ| ≥ 1` the Jost solution `m` is bounded by an absolute constant. -/
+theorem norm_jost_le {l : ℂ} (hl : l.re ≤ 0) (h1 : 1 ≤ ‖l‖) (x : ℝ) :
+    ‖jost l x‖ ≤ 2 * jostK 0 := by
+  have hk : ∀ x y, x < y → ‖kap l (y - x)‖ ≤ Real.exp (0 * |x|) * Real.exp (0 * |y|) := by
+    intro x y hxy
+    have h2 : ‖cexp (2 * l * ((y - x : ℝ) : ℂ))‖ ≤ 1 := by
+      rw [Complex.norm_exp]
+      apply Real.exp_le_one_iff.2
+      have : (2 * l * ((y - x : ℝ) : ℂ)).re = 2 * l.re * (y - x) := by
+        rw [re_mul_ofReal]; simp
+      rw [this]
+      nlinarith
+    simp only [zero_mul, Real.exp_zero, mul_one]
+    rw [kap, norm_div, div_le_one (by simp; exact norm_pos_iff.1 (by linarith))]
+    have h3 := norm_sub_le (cexp (2 * l * ((y - x : ℝ) : ℂ))) 1
+    rw [norm_one] at h3
+    rw [norm_mul, norm_ofNat]
+    linarith
+  have := tsum_of_norm_bounded (summable_half _ _).hasSum (voltIt_bound_of le_rfl hk · x)
+  rw [tsum_half] at this
+  simpa [jost] using this
 
 theorem continuous_jost {l : ℂ} (hl : l ≠ 0) : Continuous (jost l) := by
   rw [continuous_iff_continuousAt]
