@@ -1,0 +1,14 @@
+/.cache/
+/.lake/
+/docbuild/.lake/
+__pycache__/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

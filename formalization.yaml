@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Draft: update scope, automation, review and alignment as the proofs are completed.
+version: "v0.4"
+project:
+  name: "A counterexample to Froese's conjecture on resonances in one dimension"
+  description: >-
+    Work in progress. Lean formalization of a counterexample to Froese's conjecture on the
+    angular distribution of resonances of the Schrödinger operator on the line. For the
+    potential V(x) = exp(-x^2) cos(2x^2), a sector about the negative imaginary axis contains
+    only finitely many resonances, while 1 + V^(2k) V^(-2k) has 4r^2/(5 pi) + O(1) zeros of
+    modulus less than r there.
+  authors: ["Pavel Gubkin"]
+  responsible_maintainers: ["Pavel Gubkin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.SP"]
+  msc2020: ["34L25", "47A40", "30D15"]
+sources:
+  - title: "A counterexample to Froese's conjecture on the distribution of resonances in one dimension"
+    authors: ["Pavel Gubkin"]
+    type: "paper"
+    id: "froese.tex"
+    location: "Theorems 1.1 and 1.2"
+    relationship: "formalizes"
+    note: >-
+      Manuscript bundled with the repository. According to its AI disclosure, the
+      counterexample was found by GPT-6 Astra, the author revised the proof with assistance
+      from AI models, and GPT-6.3 Astra drafted the current version.
+  - title: "Asymptotic distribution of resonances in one dimension"
+    authors: ["Richard Froese"]
+    type: "article"
+    id: "doi:10.1006/jdeq.1996.3248"
+    location: "Conjecture 1.2"
+    relationship: "background"
+status:
+  scope: >-
+    In progress: the statements are drafted in Challenge.lean and none is proved yet. The
+    planned scope is Theorems 1.1 and 1.2 and the resulting failure of the prediction (1.3).
+    The identification of the zeros of the determinant with the poles of the weighted
+    resolvent is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Lean and Mathlib via Lake in the local repository."
+  spend_usd: "not tracked"
+  notes: >-
+    Pavel Gubkin supplied the manuscript. Claude Opus 5.6 drafted the statements and the
+    project instructions.
+fidelity:
+  divergences: >-
+    The Fredholm determinant is defined by its Fredholm series. A continuity point of the
+    angular distribution of zeros is defined through the upper density of zeros in small
+    sectors. The planned proof of formula (3.2) uses Jost solutions instead of trace-class
+    operators.
+review:
+  status: "not reviewed"
+  reviewers: []
+  notes: "The draft statements have not yet been audited against the manuscript by a person."
+alignment:
+  namespace: "Froese"
+  statements:
+    - source: "Theorems 1.1 and 1.2 and the limit stated after them"
+      lean: "Froese.froese_prediction_fails"
+      module: "Challenge"
+      status: "stated, not proved"

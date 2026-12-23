@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[width=158mm,height=238mm,includeheadfoot]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{24,73,137}
+\definecolor{citegreen}{RGB}{0,101,70}
+\usepackage[pdfusetitle,colorlinks,linkcolor=linkblue,citecolor=citegreen,urlcolor=linkblue]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Vh}{\widehat V}
+\newcommand{\cb}{\overline c}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+
+\title[A counterexample to Froese's conjecture]{A counterexample to Froese's conjecture on the distribution of resonances in one dimension}
+\author{Pavel Gubkin}
+\address{Pavel Gubkin. Mathematical Institute, University of Bonn, Endenicher Allee 60, 53115 Bonn, Germany}
+\email{gubkin@math.uni-bonn.de, gubkin.pv@yandex.ru}
+\subjclass[2020]{Primary 34L25, 47A40. Secondary 30D15}
+\keywords{Schr\"odinger operator, scattering resonances, Jost function, completely regular growth}
+
+\begin{document}
+\begin{abstract}
+We disprove Froese's conjecture~\cite{Froese} on the angular distribution of resonances
+of the Schr\"odinger operator on the line. For the potential
+$V(x)=e^{-x^2}\cos(2x^2)$ we find a sector about the negative imaginary
+axis containing only finitely many resonances. In the same sector the
+function $1+\Vh(2k)\Vh(-2k)$ has $4r^2/(5\pi)+O(1)$ zeros of modulus
+less than $r$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+
+\subsection{Froese's conjecture}
+Consider the Schr\"odinger operator
+\[
+  H_V=-\frac{d^2}{dx^2}+V,\qquad \operatorname{dom} H_V=H^2(\R),
+\]
+in $L^2(\R)$. We assume that $V$ is real and superexponentially
+decreasing, i.e., for every $a>0$ there is $C_a$ such that
+$|V(x)|\le C_a e^{-a|x|}$, $x\in\R$. In particular, its Fourier transform
+\[
+  \Vh(\zeta)=\int_\R e^{-i\zeta x}V(x)\,dx,\qquad \zeta\in\C,
+\]
+is an entire function.
+
+Put $u=(\sgn V)|V|^{1/2}$, $v=|V|^{1/2}$. Following Froese \cite{Froese},
+we call the poles of the meromorphic continuation of
+$u(H_V-k^2)^{-1}v$ from $\Im k>0$ resonances. In the open lower
+half-plane they coincide with the zeros of the Fredholm determinant
+\begin{equation}\label{eq:D}
+  D(k)=\det(I+K(k)),\qquad
+  K(k;x,y)=\frac{i}{2k}\,u(x)e^{ik|x-y|}v(y).
+\end{equation}
+Indeed, $K(k)$ is analytic with values in the trace class away from the
+origin, see Lemma~3.1 in \cite{Froese}, and the resolvent identity gives
+$u(H_V-k^2)^{-1}v=I-(I+K(k))^{-1}$. We count zeros with multiplicity.
+
+For $-\pi<\alpha<\beta<0$ let $n(r,\alpha,\beta)$ and
+$n_\Phi(r,\alpha,\beta)$ be the numbers of zeros of $D$ and
+\begin{equation}\label{eq:Phi}
+  \Phi_V(k)=1+\Vh(2k)\Vh(-2k),
+\end{equation}
+respectively, in the sector $\{te^{i\theta}:0<t<r,\ \alpha<\theta<\beta\}$.
+Froese conjectured that the two sets of zeros have the same asymptotic
+angular distribution if $\Vh$ is of completely regular growth. In
+particular, for $\Vh$ of order $\rho>0$, normal type and completely
+regular growth, one should have
+\begin{equation}\label{eq:prediction}
+  n(r,\alpha,\beta)-n_\Phi(r,\alpha,\beta)=o(r^\rho),\qquad r\to\infty,
+\end{equation}
+whenever $\alpha,\beta$ are continuity points of the angular distribution
+of the zeros of $\Phi_V$. See Conjecture~1.2 in \cite{Froese} and
+Conjecture~1.8 in \cite{Backus}. We recall the definitions in
+Section~\ref{sec:fourier}.
+
+\subsection{An oscillatory Gaussian}
+Froese proved his conjecture under an additional assumption on $V$
+which holds, in particular, for $V(x)=e^{-ax^2}$, $a>0$, see
+Theorem~1.3 and Hypothesis~5.1 in \cite{Froese}. We will consider
+\begin{equation}\label{eq:V}
+ V(x)=e^{-x^2}\cos(2x^2)
+     =\tfrac12\big(e^{-cx^2}+e^{-\cb x^2}\big),\qquad c=1+2i.
+\end{equation}
+Fix $0<\eps<\arctan(1/3)$ and put
+\[
+ \theta_\pm=-\frac{\pi}{2}\pm\eps,\qquad
+ S_\eps=\{k\ne0:\theta_-\le\arg k\le\theta_+\}.
+\]
+
+\begin{thm}\label{thm:Phi}
+Let $V$ be given by \eqref{eq:V}. Then $\Vh$ has order two, normal type
+and completely regular growth. The angles $\theta_\pm$ are continuity
+points of the angular distribution of the zeros of $\Phi_V$ and
+\begin{equation}\label{eq:count}
+ n_\Phi(r,\theta_-,\theta_+)=\frac{4}{5\pi}r^2+O(1),\qquad r\to\infty.
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{thm:D}
+For the potential \eqref{eq:V} we have
+\begin{equation}\label{eq:main}
+ D(k)=\frac{\pi}{800k^6}e^{-k^2}\big(1+O(|k|^{-1})\big),
+ \qquad |k|\to\infty,
+\end{equation}
+uniformly in $S_\eps$. In particular, $n(r,\theta_-,\theta_+)=O(1)$.
+\end{thm}
+
+Combining the two theorems, we get
+\[
+ \lim_{r\to\infty}
+ \frac{n_\Phi(r,\theta_-,\theta_+)-n(r,\theta_-,\theta_+)}{r^2}
+ =\frac4{5\pi}.
+\]
+Thus \eqref{eq:prediction} fails for a real even potential of
+Gaussian decay.
+
+\subsection{Idea of the proof}
+On the ray $k=-it$, $t>0$, the two summands in $\Vh(2k)$ are complex
+conjugates. Their sum changes sign infinitely often.
+Each sufficiently large zero of this sum gives rise to a pair of nearby
+zeros of $\Phi_V$.
+
+To see what happens to the resonances, we use Froese's representation
+of $D(k)/D(-k)$ as a $2\times2$ determinant. The off-diagonal entries
+involve a scattering amplitude whose first Born approximation is
+$\Vh(2k)$. At $k=-it$ this approximation is $O(e^{t^2/5})$. The
+quadratic term in the amplitude contains the product
+$e^{-cx^2}e^{-\cb x^2}=e^{-2x^2}$ and is of order $t^{-2}e^{t^2/2}$.
+We show that the sum of all subsequent terms is $O(t^{-2}e^{t^2/3})$.
+It follows that the quadratic term determines the asymptotics. The
+same argument works in a sector about the ray.
+
+\subsection{AI Disclosure}
+OpenAI's GPT-6 Astra found the counterexample presented here in
+mid-October 2026, in response to a prompt asking it to prove Froese's
+conjecture for a class of oscillatory potentials. The author subsequently
+revised the proof with assistance from AI models. OpenAI's GPT-6.3 Astra
+drafted the current version of the manuscript.
+
+\section{The Fourier transform and the zeros of \texorpdfstring{$\Phi_V$}{the comparison function}}\label{sec:fourier}
+
+\subsection{Completely regular growth}
+Let $F$ be a nonconstant entire function and put $M_F(r)=\max_{|z|=r}|F(z)|$.
+Recall that the order $\rho$ and type $\tau$ of $F$ are given by
+\[
+  \rho=\limsup_{r\to\infty}\frac{\log\log M_F(r)}{\log r},\qquad
+  \tau=\limsup_{r\to\infty}\frac{\log M_F(r)}{r^\rho}
+  \quad (0<\rho<\infty).
+\]
+A function of normal type, $0<\tau<\infty$, has completely regular
+growth if
+\[
+ r^{-\rho}\log|F(re^{i\theta})|\longrightarrow h_F(\theta)
+ \quad\text{as }r\to\infty,\quad r\notin E,
+\]
+uniformly in $\theta$, where $|E\cap(0,R)|=o(R)$ and $h_F$ is the
+indicator of $F$, i.e., the upper limit of the left-hand side over
+all radii. By Levin's theorem \cite[Ch.~III, \S3]{Levin}, the measures
+$r^{-\rho}\sum_{0<|z|<r,\,F(z)=0}\delta_{\arg z}$ then converge weakly
+on the circle. Their limit is the asymptotic angular distribution of
+the zeros of $F$. Its continuity points are the angles at which it has
+no atom.
+
+The following lemma treats the directions in which the leading
+exponentials can cancel.
+
+\begin{lemma}\label{lem:sum}
+Let $G(z)=\sum_{j=1}^m a_j e^{b_jz}$, where $m=2$ or $3$, the $a_j$
+are nonzero and the $b_j$ are distinct. If $m=3$, assume that the $b_j$
+are not collinear. Then $G(\zeta^2)$ has completely regular growth of
+order two with indicator
+\[
+  h(\theta)=\max_j\Re(b_j e^{2i\theta}).
+\]
+\end{lemma}
+
+\begin{proof}
+For each pair $j\ne l$ denote by $Z_{jl}$ the zeros of
+$a_je^{b_jz}+a_le^{b_lz}$. They form an arithmetic progression in
+$\C$. We have
+\begin{equation}\label{eq:pair}
+ |a_je^{b_jz}+a_le^{b_lz}|
+ \ge C\max\{|e^{b_jz}|,|e^{b_lz}|\}
+       \min\{1,\dist(z,Z_{jl})\}
+\end{equation}
+with $C>0$. Indeed, dividing by the first summand reduces the estimate
+to the corresponding one for $1-e^w$. For $|\Re w|\ge1$ it follows by
+the triangle inequality. In $|\Re w|\le1$ it follows by periodicity
+and simplicity of the zeros $2\pi i n$, $n\in\Z$.
+
+For every $z_0$ in the union of the $Z_{jl}$ discard the radii $r>0$
+such that
+\[
+ \big|r^2-|z_0|\big|<(1+|z_0|)^{-1}.
+\]
+The discarded set has finite length since the intervals have length
+$O(|z_0|^{-3/2})$ as $|z_0|\to\infty$. On each remaining circle
+$|z|=r^2$, $r\ge1$, the distance to every $Z_{jl}$ is at least
+$(2+r^2)^{-1}$.
+
+Take $z=r^2e^{2i\theta}$ and use \eqref{eq:pair} for the two largest
+values of $\Re(b_jz)$. If $m=3$, the smallest value is at most
+$r^2(h(\theta)-\eta)$ for some $\eta>0$ independent of $\theta$.
+Indeed, equality of all three projections would imply collinearity,
+and the circle is compact. Thus, outside the discarded set,
+\[
+ \log |G(r^2e^{2i\theta})|=r^2 h(\theta)+O(\log r)
+\]
+uniformly in $\theta$. The upper bound $r^2h(\theta)+O(1)$ holds for
+all radii, and $\max h=\max_j |b_j|>0$. This proves the lemma.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:Phi}}
+Clearly, $|V(x)|\le e^{-x^2}\le e^{a^2/4-a|x|}$ for every $a>0$.
+Taking the Fourier transform in \eqref{eq:V}, we obtain
+\begin{align}
+ \Vh(\zeta)
+ &=\frac{\sqrt\pi}{2}\left(
+   \frac{e^{-\zeta^2/(4c)}}{\sqrt c}
+  +\frac{e^{-\zeta^2/(4\cb)}}{\sqrt{\cb}}\right)\notag\\
+ &=A_0 e^{-\zeta^2/20}\cos\left(\frac{\zeta^2}{10}-\gamma\right),
+ \qquad A_0=\frac{\sqrt\pi}{5^{1/4}},\quad
+ \gamma=\frac{\arg c}{2}.\label{eq:transform}
+\end{align}
+Here and below we take principal square roots. Lemma~\ref{lem:sum}
+gives
+\[
+ h_{\Vh}(\theta)=\frac{-\cos 2\theta+2|\sin 2\theta|}{20},
+ \qquad \tau=\max h_{\Vh}=\frac{1}{4\sqrt5}.
+\]
+Since $V$ is even, $\Phi_V=(\Vh(2k)-i)(\Vh(2k)+i)$. In each factor
+the exponents have coefficients $0,-1/c,-1/\cb$, which are not
+collinear. Applying the lemma to both factors and taking the union
+of the exceptional sets, we see that $\Phi_V$ has completely regular
+growth of order two and $h_{\Phi_V}=2\max\{0,4h_{\Vh}\}$.
+
+To obtain the bounded remainder in \eqref{eq:count} we locate the zeros
+directly. The change of variable $z=-k^2/5$ maps $S_\eps$ one-to-one
+onto $|\arg z|\le2\eps$, $z\ne0$, preserving multiplicities. By
+\eqref{eq:transform} the two equations $\Vh(2k)=\pm i$ become
+\begin{equation}\label{eq:cos}
+  \cos(2z+\gamma)=\pm i A_0^{-1}e^{-z}.
+\end{equation}
+Put $z_n=(\pi(n+1/2)-\gamma)/2$, $n\in\Z$. For every $z\in\C$ we have
+\[
+ |\cos(2z+\gamma)|\ge\frac4\pi\min_{n\in\Z}|z-z_n|.
+\]
+Indeed, choose a nearest $z_n$ and write $u+iv=2(z-z_n)$. Then
+$|u|\le\pi/2$ and $|\sin(u+iv)|^2=\sin^2u+\sinh^2v\ge4u^2/\pi^2+v^2$.
+
+Since $\Re z\ge |z|\cos 2\eps$, every sufficiently large solution of
+\eqref{eq:cos} in this sector lies in one of the disks
+$|z-z_n|<1/10$ with $n$ large and positive. Conversely, all such disks
+lie inside the sector, and on their boundaries
+\[
+  A_0^{-1}|e^{-z}|\le A_0^{-1}e^{-z_n+1/10}
+  <\frac{2}{5\pi}\le|\cos(2z+\gamma)|.
+\]
+By Rouch\'e's theorem each disk contains one simple solution for each
+sign. The spacing of the centers is $\pi/2$, so only a bounded number
+of disks can meet the circle $|z|=r^2/5$. Hence
+\[
+ n_\Phi(r,\theta_-,\theta_+)
+ =2\,\#\{n\ge0:z_n<r^2/5\}+O(1)
+ =\frac{4r^2}{5\pi}+O(1).
+\]
+The arguments of the zeros in $S_\eps$ tend to $-\pi/2$ as their
+moduli tend to infinity. Applying this also with a slightly larger
+$\eps$, we see that both boundary angles are continuity points.
+\qed
+
+\begin{remark}
+Hypothesis~5.1(ii) in \cite{Froese} requires, for $\rho=2$, that
+$|\Vh(\zeta)|\le e^{b|\Im\zeta|}$ in $|\arg\zeta|\le\pi/4$ for some
+$b>0$. In our case $h_{\Vh}(\pi/6)=(\sqrt3-1/2)/20>0$.
+\end{remark}
+
+\section{Asymptotics of the Fredholm determinant}
+
+Throughout this section we write $\lambda=ik=re^{i\delta}$,
+$|\delta|\le\eps$, and $\sigma=\Re\lambda$. Set
+\[
+  \mu=\frac{\cos 2\eps+2\sin 2\eps}{5},\qquad
+  \nu=\frac{\cos 2\eps}{2}.
+\]
+For $q\in\{c,\cb\}$ we have
+\begin{equation}\label{eq:rates}
+ \Re\frac{\lambda^2}{q}\le\mu r^2,\qquad
+ \Re\frac{\lambda^2}{2}\ge\nu r^2,\qquad
+ \max\{\mu,1/3\}<\nu.
+\end{equation}
+Indeed, $\Re(\lambda^2/q)=r^2(\cos 2\delta\pm2\sin 2\delta)/5$.
+The maxima occur at $\delta=\pm\eps$, respectively, since
+$\tan 2\eps<3/4$. The same inequality gives $\mu<\nu$ and $\nu>2/5$.
+All estimates are uniform in $S_\eps$ for fixed $\eps$ as $r\to\infty$.
+
+\subsection{A rank-two perturbation}
+Following Section~3 in \cite{Froese}, we compare $K(k)$ with
+$L=K(-k)$. The latter has kernel
+\[
+ L(x,y)=\frac{1}{2\lambda}u(x)e^{-\lambda|x-y|}v(y).
+\]
+We have $\|L\|_1=O(r^{-1})$ in trace norm. Indeed, the Fourier
+representation of the free resolvent expresses $L$ as an integral
+of rank-one operators and gives
+\[
+ \|L\|_1\le\frac{\|u\|_2\|v\|_2}{2\pi}
+ \int_\R\frac{d\xi}{|\xi^2+\lambda^2|}=O(r^{-1}),
+\]
+since $\Re\lambda^2\ge r^2\cos 2\eps$. In particular $I+L$ is
+invertible for large $r$ and $D(-k)=1+O(r^{-1})$.
+
+For $a,b\in\{1,-1\}$ put
+\[
+ u_a(x)=u(x)e^{a\lambda x},\qquad v_b(x)=v(x)e^{b\lambda x},
+ \qquad T_{ab}=\int_\R v_b(x)\,[(I+L)^{-1}u_a](x)\,dx .
+\]
+By evenness, $T_{ab}=T_{-a,-b}$. Put $A(k)=T_{1,-1}$ and
+$B(k)=T_{1,1}$. We have
+\[
+ K(k;x,y)-L(x,y)
+ =-\frac{u_1(x)v_{-1}(y)+u_{-1}(x)v_1(y)}{2\lambda}.
+\]
+Factoring out $I+L$ and using $\det(I+XY)=\det(I+YX)$, we get
+\begin{equation}\label{eq:ranktwo}
+ \frac{D(k)}{D(-k)}
+ =\det\left(I-\frac{1}{2\lambda}
+ \begin{pmatrix} A(k)&B(k)\\ B(k)&A(k)\end{pmatrix}\right)
+ =\left(1-\frac{A(k)}{2\lambda}\right)^2-\frac{B(k)^2}{4\lambda^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:amplitude}
+Put $U(k)=\int_\R e^{2\lambda x}V(x)\int_x^\infty V(y)\,dy\,dx$.
+Then $A(k)=O(1)$ and
+\begin{equation}\label{eq:B}
+ B(k)=\Vh(2k)-\frac{U(k)}{\lambda}
+        +O\big(r^{-2}e^{\sigma^2/3}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand $(I+L)^{-1}$ in a Neumann series. The term in $T_{ab}$ of degree
+$m\ge1$ in $V$ is
+\begin{equation}\label{eq:born}
+ \frac{(-1)^{m-1}}{(2\lambda)^{m-1}}
+ \int_{\R^m} \exp\left(\lambda\left[
+ b x_1+a x_m-\sum_{j=1}^{m-1}|x_j-x_{j+1}|\right]\right)
+ \prod_{j=1}^m V(x_j)\,dx_1\cdots dx_m .
+\end{equation}
+For $A(k)$ the expression in brackets is nonpositive. Thus the series
+is bounded in modulus by $\sum_{m\ge1}\|V\|_1^m/(2r)^{m-1}=O(1)$.
+
+For $B(k)$ the first term is $\Vh(-2k)=\Vh(2k)$. The second is
+\[
+ -\frac{1}{2\lambda}\int_{\R^2}e^{2\lambda\min(x,y)}
+                    V(x)V(y)\,dx\,dy=-\frac{U(k)}{\lambda}.
+\]
+To estimate the remaining terms, observe that for every $1\le l\le m$,
+\[
+ \sum_{j=1}^{m-1}|x_j-x_{j+1}|
+ \ge |x_1-x_l|+|x_m-x_l|\ge x_1+x_m-2x_l.
+\]
+Thus for $m\ge3$ the expression in brackets in \eqref{eq:born} is at most
+$2\min_j x_j\le 2(x_1+x_2+x_3)/3$. Using $|V(x)|\le e^{-x^2}$ in
+these three variables, we bound the integral in \eqref{eq:born} by
+\[
+ \left(\int_\R e^{2\sigma x/3-x^2}\,dx\right)^3\|V\|_1^{m-3}
+ =\pi^{3/2}e^{\sigma^2/3}\|V\|_1^{m-3}.
+\]
+Summing the geometric series gives \eqref{eq:B}.
+\end{proof}
+
+\subsection{The quadratic term}
+The contribution of the mixed products of the two Gaussians in
+\eqref{eq:V} determines the asymptotics of $U$.
+
+\begin{lemma}\label{lem:gauss}
+For $U$ defined in Lemma~\ref{lem:amplitude} we have
+\begin{equation}\label{eq:U}
+ U(k)
+ =\frac{\sqrt{\pi/2}}{10\lambda}\,e^{\lambda^2/2}
+   \big(1+O(r^{-2})\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $y=x+s$ and use \eqref{eq:V}. Since the integrals converge
+absolutely, we can integrate first in $x$ over the whole line. The
+Gaussian integral gives
+\begin{align*}
+ 4U(k)
+ &=\sum_{p,q\in\{c,\cb\}}\int_0^\infty\!\int_\R
+ e^{2\lambda x-px^2-q(x+s)^2}\,dx\,ds\\
+ &=\sum_{p,q\in\{c,\cb\}}\sqrt{\frac{\pi}{p+q}}\,
+ e^{\lambda^2/(p+q)}
+ \int_0^\infty
+ \exp\left(-\frac{2\lambda q}{p+q}s-\frac{pq}{p+q}s^2\right)\,ds.
+\end{align*}
+For $p=q$ the last integrand has modulus $e^{-\sigma s-s^2/2}$.
+By \eqref{eq:rates} the two corresponding terms are
+$O(r^{-1}e^{\mu r^2/2})$.
+
+For $p\ne q$ we have $p+q=2$ and $pq=5$. Put
+$d=\cos\eps-2\sin\eps>0$. Since $\Re(\lambda q)\ge dr$, we have
+\[
+ \left|\int_0^\infty e^{-\lambda qs-5s^2/2}\,ds
+       -\frac{1}{\lambda q}\right|
+ \le\frac52\int_0^\infty s^2e^{-drs}\,ds=O(r^{-3}).
+\]
+The two mixed terms in $4U(k)$ therefore add up to
+\[
+ \sqrt{\frac{\pi}{2}}\,e^{\lambda^2/2}
+ \left(\frac{1}{\lambda}\left(\frac1c+\frac1{\cb}\right)
+       +O(r^{-3})\right).
+\]
+Since $1/c+1/\cb=2/5$ and $\mu/2<\nu$, this proves \eqref{eq:U}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+By \eqref{eq:transform} and \eqref{eq:rates},
+$|\Vh(2k)|\le C e^{\mu r^2}$. Since $\max\{\mu,1/3\}<\nu$,
+both this bound and the error in \eqref{eq:B} are exponentially small
+compared with $r^{-2}|e^{\lambda^2/2}|$. Lemmas~\ref{lem:amplitude}
+and~\ref{lem:gauss} give
+\[
+ B(k)=-\frac{\sqrt{\pi/2}}{10\lambda^2}e^{\lambda^2/2}
+        \big(1+O(r^{-2})\big).
+\]
+In particular $|B(k)/\lambda|$ tends to infinity exponentially.
+Substituting in \eqref{eq:ranktwo} and using $D(-k)=1+O(r^{-1})$,
+we obtain
+\[
+ D(k)=-\frac{\pi}{800\lambda^6}e^{\lambda^2}
+       \big(1+O(r^{-1})\big)
+     =\frac{\pi}{800k^6}e^{-k^2}\big(1+O(r^{-1})\big).
+\]
+Thus $D$ has no zeros of sufficiently large modulus in $S_\eps$.
+Since $D$ is meromorphic at zero (the residue of $K$ has rank one),
+the sector contains only finitely many zeros of $D$.
+\end{proof}
+
+\begin{remark}
+Let $f_\pm(x,k)$ be the Jost solutions of $-f''+Vf=k^2f$,
+normalized for $\Im k>0$ by
+$f_\pm(x,k)=e^{\pm ikx}(1+o(1))$ as $x\to\pm\infty$. Write
+\[
+  w(k)=W(f_-(\cdot,k),f_+(\cdot,k)),\qquad W(f,g)=fg'-f'g.
+\]
+The Jost--Pais identity gives $w(k)=2ikD(k)$. Indeed, for $\Im k>0$,
+Theorem~5.4(ii) in \cite{GLM} gives
+$\det_2(I+K(k))=e^{\Vh(0)/(2ik)}w(k)/(2ik)$.
+Since $\tr K(k)=i\Vh(0)/(2k)$ by Fourier inversion of the free
+resolvent and $\det_2(I+K)=e^{-\tr K}\det(I+K)$, the exponential
+factors cancel. Thus $2ikD(k)$ continues $w$ to $k\ne0$.
+
+Thus, uniformly in $S_\eps$, Theorem~\ref{thm:D} gives
+\[
+ w(k)=\frac{i\pi}{400k^5}e^{-k^2}\big(1+O(|k|^{-1})\big),
+ \qquad |k|\to\infty .
+\]
+\end{remark}
+
+\begin{thebibliography}{1}
+
+\bibitem{Backus}
+Aidan Backus, \emph{The {B}reit--{W}igner series for noncompactly supported
+  potentials on the line}, 2020, Preprint,
+  \href{https://arxiv.org/abs/2005.13765}{arXiv:2005.13765}.
+
+\bibitem{Froese}
+Richard Froese, \emph{Asymptotic distribution of resonances in one dimension},
+  J. Differential Equations \textbf{137} (1997), no.~2, 251--272.
+
+\bibitem{GLM}
+Fritz Gesztesy, Yuri Latushkin, and Konstantin~A. Makarov, \emph{Evans
+  functions, {J}ost functions, and {F}redholm determinants}, Arch. Ration.
+  Mech. Anal. \textbf{186} (2007), no.~3, 361--421,
+  \href{https://arxiv.org/abs/math/0511372}{arXiv:math/0511372}.
+
+\bibitem{Levin}
+B.~Ja. Levin, \emph{Distribution of zeros of entire functions}, revised ed.,
+  Translations of Mathematical Monographs, vol.~5, American Mathematical
+  Society, Providence, RI, 1980.
+
+\end{thebibliography}
+\end{document}
