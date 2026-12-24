@@ -99,7 +99,7 @@
 | 7 | готово | `PhiZeros`, `PhiCount`, `PhiContinuity`, `ContinuityAngle`, `Main`; `phi_zeroCount`, `phi_continuityAngles`, `isContinuityAngle_iff`, `froese_prediction_fails` |
 | 8 | готово | `FourierBounds`, `Growth`; `fourier_growth` |
 | 9 | готово | `Solution.lean` без `pending`; `not_froeseConjecture` |
-| 10 | готово | проверки раздела 4 пройдены, документация собрана; публикация и подача — только по запросу пользователя |
+| 10 | готово | проверки раздела 4 пройдены, документация собрана; репозиторий опубликован (`gubkinpavel/froese-counterexample`); подача в Palomar — только по запросу пользователя |
 
 ## 7. Журнал решений
 
@@ -120,3 +120,7 @@
    только ИИ-агент.
 9. 23.12.2026. Добавлен корневой модуль `Froese.lean`: без него doc-gen4 завершался успешно, но
    не документировал ни одного файла проекта.
+10. 24.12.2026. Пользователь убрал из рукописи подраздел «Idea of the proof»; по его просьбе в
+   AI Disclosure добавлена фраза о формализации. Формулировки теорем не менялись.
+11. 24.12.2026. По запросу пользователя создан публичный репозиторий
+   <https://github.com/gubkinpavel/froese-counterexample>, ветка `main` отправлена.
