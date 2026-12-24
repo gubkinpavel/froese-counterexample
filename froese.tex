@@ -133,28 +133,14 @@ Combining the two theorems, we get
 Thus \eqref{eq:prediction} fails for a real even potential of
 Gaussian decay.
 
-\subsection{Idea of the proof}
-On the ray $k=-it$, $t>0$, the two summands in $\Vh(2k)$ are complex
-conjugates. Their sum changes sign infinitely often.
-Each sufficiently large zero of this sum gives rise to a pair of nearby
-zeros of $\Phi_V$.
-
-To see what happens to the resonances, we use Froese's representation
-of $D(k)/D(-k)$ as a $2\times2$ determinant. The off-diagonal entries
-involve a scattering amplitude whose first Born approximation is
-$\Vh(2k)$. At $k=-it$ this approximation is $O(e^{t^2/5})$. The
-quadratic term in the amplitude contains the product
-$e^{-cx^2}e^{-\cb x^2}=e^{-2x^2}$ and is of order $t^{-2}e^{t^2/2}$.
-We show that the sum of all subsequent terms is $O(t^{-2}e^{t^2/3})$.
-It follows that the quadratic term determines the asymptotics. The
-same argument works in a sector about the ray.
-
 \subsection{AI Disclosure}
 OpenAI's GPT-6 Astra found the counterexample presented here in
 mid-October 2026, in response to a prompt asking it to prove Froese's
 conjecture for a class of oscillatory potentials. The author subsequently
 revised the proof with assistance from AI models. OpenAI's GPT-6.3 Astra
-drafted the current version of the manuscript.
+drafted the current version of the manuscript. Anthropic's Claude
+Opus~5.6 formalized Theorems~\ref{thm:Phi} and~\ref{thm:D}, and with
+them the failure of \eqref{eq:prediction}, in Lean~4 with Mathlib.
 
 \section{The Fourier transform and the zeros of \texorpdfstring{$\Phi_V$}{the comparison function}}\label{sec:fourier}
 
